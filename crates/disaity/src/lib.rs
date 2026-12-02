@@ -32,10 +32,10 @@ use disaity_handlers as handlers;
 use disaity_subscriptions as subscriptions;
 
 pub use cli::{Binaries, BinarySpec, FFMPEG, Interface, ResolvedBinary, YTDLP};
-pub use commands::{Commands, CommandsExt};
+pub use commands::{Check, Commands, CommandsExt, Guard};
 pub use config::{
     ActivityType, AiAccess, Assets, Bin, Category, CommandId, CommandRegistry, Config,
-    ConfigBuilder, Env, Info, LogLevel, Needs, Persona, Platform, Preset, Provider, Status,
+    ConfigBuilder, Env, Info, LogLevel, Needs, Owner, Persona, Platform, Preset, Provider, Status,
 };
 pub use core::{
     AiAgent, AiUrl, AsSubscription, Client, CommandMeta, Context, ContextExt, Data, DataBuilder,

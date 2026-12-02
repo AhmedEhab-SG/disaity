@@ -2,7 +2,7 @@ mod event;
 mod handler;
 mod tracer;
 
-use std::sync::Arc;
+use std::{collections::HashSet, sync::Arc};
 
 use poise::{Command, Framework, FrameworkOptions, PrefixFrameworkOptions, builtins};
 use serenity::all::{ClientBuilder, prelude::GatewayIntents};
@@ -56,8 +56,14 @@ impl Client {
     pub fn new() -> Self {
         Self::default()
     }
+
     pub fn with_intents(mut self, intents: GatewayIntents) -> Self {
-        self.intents = intents;
+        self.intents |= intents;
+        self
+    }
+
+    pub fn without_intents(mut self, intents: GatewayIntents) -> Self {
+        self.intents.remove(intents);
         self
     }
 
@@ -140,6 +146,19 @@ impl Client {
                 handlers.extend(feature.handlers());
             }
 
+            // only put one command with the same name
+            let mut seen = HashSet::new();
+
+            commands.retain(|cmd| {
+                let first = seen.insert(cmd.name.clone());
+
+                if !first {
+                    tracing::warn!(name = %cmd.name, "command added twice, keeping the first");
+                }
+
+                first
+            });
+
             let needs = CommandMeta::needs_of(&commands);
 
             // ensure bin on demand
@@ -196,7 +215,11 @@ impl Client {
                 })
                 .setup(move |ctx, _ready, framework| {
                     Box::pin(async move {
-                        builtins::register_globally(ctx, &framework.options().commands).await?;
+                        if let Err(error) =
+                            builtins::register_globally(ctx, &framework.options().commands).await
+                        {
+                            tracing::error!("couldn't register the slash command, Discord keeps the old ones: {error}");
+                        };
 
                         let cx = HandlerCx {
                             serenity: ctx,
@@ -213,7 +236,22 @@ impl Client {
                         );
 
                         for handler in &handlers {
-                            handler.setup(&cx).await?;
+                            if let Err(error) = handler.setup(&cx).await {
+                                tracing::error!("a handler's setup failed: {error}");
+                            }
+                        }
+
+                        // the bot is up, say so in the persona's voice
+                        if let Some(line) = data
+                            .config
+                            .persona
+                            .interactions
+                            .events
+                            .lifecycle
+                            .on_ready
+                            .get_random_res()
+                        {
+                            tracing::info!("{line}");
                         }
 
                         Ok(data)

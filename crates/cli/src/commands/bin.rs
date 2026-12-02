@@ -13,9 +13,11 @@ use super::super::{
 
 #[derive(Debug, Subcommand)]
 pub(crate) enum BinAction {
+    /// Download the missing ones into bin/
     #[command(short_flag = 'i', long_flag = "install")]
     Install(Target),
 
+    /// Download again over the copies in bin/
     #[command(short_flag = 'u', long_flag = "update")]
     Update(Target),
 }
@@ -35,9 +37,11 @@ impl BinAction {
 
 #[derive(Debug, Args)]
 pub(crate) struct Target {
+    /// Which ones, both on empty
     #[arg(value_enum)]
     names: Vec<Bin>,
 
+    /// program folder, bin/ will be inside it
     #[arg(short, long, value_name = "DIR")]
     path: Option<PathBuf>,
 }

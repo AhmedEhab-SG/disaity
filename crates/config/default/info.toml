@@ -1,6 +1,6 @@
 prefix = "!"
 
-permissions = ["SendMessages", "Administrator", "Connect"]
+permissions = ["SendMessages", "Connect"]
 
 signature = [
   "Built with love by {username}.",

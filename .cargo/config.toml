@@ -1,3 +1,0 @@
-[env]
-# Point every crate in this workspace at the one `bin/` tree at the repo root,
-DISAITY_HOME = { value = "", relative = true, force = true }

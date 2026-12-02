@@ -1,0 +1,11 @@
+[book]
+title = "Disaity Guide"
+authors = ["AhmedEhab-SG"]
+language = "en"
+
+[output.html]
+git-repository-url = "https://github.com/AhmedEhab-SG/disaity"
+edit-url-template = "https://github.com/AhmedEhab-SG/disaity/edit/main/docs/{path}"
+
+[output.html.playground]
+runnable = false

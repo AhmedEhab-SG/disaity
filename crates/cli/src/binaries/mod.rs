@@ -55,7 +55,8 @@ impl Binaries {
     pub fn ytdlp_args() -> Vec<String> {
         let mut args = vec!["--js-runtimes".to_string(), "node".to_string()];
 
-        if let Some(dir) = YTDLP_FOUND
+        // the folder ffmpeg is in, so yt-dlp uses the same copy we found
+        if let Some(dir) = FFMPEG_FOUND
             .get()
             .and_then(ResolvedBinary::dir)
             .filter(|dir| !dir.as_os_str().is_empty())

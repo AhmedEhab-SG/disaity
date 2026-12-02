@@ -49,6 +49,7 @@ jobs:
         run: |
           for crate in \
             disaity-config \
+            disaity-cli \
             disaity-core \
             disaity-commands \
             disaity-handlers \

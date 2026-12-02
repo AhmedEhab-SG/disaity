@@ -6,11 +6,13 @@ use toml::Value;
 
 use super::utils::{ConfigError, Merge};
 
-#[derive(Deserialize, Debug, Clone, Serialize)]
+#[derive(Deserialize, Debug, Clone, Default, Serialize)]
 pub struct Owner {
     pub id: u64,
     pub url: Option<String>,
     pub icon_url: Option<String>,
+    #[serde(default)]
+    pub deafen: bool,
 }
 
 #[derive(Deserialize, Debug, Serialize, Clone)]
@@ -69,6 +71,13 @@ impl Info {
     pub fn extend_permissions(mut self, permissions: Vec<String>) -> Self {
         self.permissions.extend(permissions);
         self
+    }
+
+    pub fn deafen_for(&self, user_id: u64) -> bool {
+        self.owner
+            .as_ref()
+            .filter(|owner| owner.id == user_id)
+            .is_none_or(|owner| owner.deafen)
     }
 
     pub fn from_file_over(self, path: &Path) -> Result<Info, ConfigError> {

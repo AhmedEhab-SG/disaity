@@ -1,5 +1,5 @@
 <div align=center>
-    <img src="./assets/logo.png" width="200" alt="ferris-logo" />
+    <img src="./assets/logo.png" width="200" alt="disaity logo" />
 
 <h3>Disaity</h3>
 
@@ -24,179 +24,78 @@
 
 <br/>
 
-Disaity builds Discord bots that play music in voice channels, pre build features,
-subscrible to events and send you back in character.
+Disaity gives you a Discord bot that plays music, talks in character with any AI model, helps run your server, and posts free game giveaways. You pick the parts you want, and write your own commands next to them as plain poise commands.
 
 > [!NOTE]
-> Disaity status is currently experimental, It can uses many commands and features
-> but some methods may changes in the future.
+> Disaity is experimental. It works, but the API will still change.
+
+## Documentation
+
+The guide is in [docs/](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/SUMMARY.md). It starts with a bot that answers `!ping` and goes through the client, personas, every built-in command, AI, subscriptions and the `disaity` command.
+
+To see how it works inside, read [ARCHITECTURE.md](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).
 
 ## Getting started
 
-```bash
-cargo new bot && cd bot
-cargo add disaity tokio -F tokio/macros,tokio/rt-multi-thread
+You need Rust, a C compiler and CMake, and Node.js for music. [Installation](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/installation.md) has the commands for each OS.
+
+Disaity isn't on crates.io yet, because it waits on the next poise release. Add it from git:
+
+```sh
+cargo new my-bot && cd my-bot
+cargo add disaity --git https://github.com/AhmedEhab-SG/disaity
 ```
 
-Create a `.env` file at the root for your project or add it in your system,
-You can use the default key names or custom,
-then run `cargo run -- --install bin` once to fetch external binaries
-if the required bin not found on the system or insallted on bin directory
-the bot will panic,
-refer to [binaries](https://github.com/AhmedEhab-SG/disaity/tree/main/BINARIES.md)
-for more info, then `cargo run`.
+Put your bot token in a `.env` file next to `Cargo.toml`:
 
-Some features requires additional enviroment key;
+```sh
+CLIENT_TOKEN=your-token
+```
 
-- `chat` features uses ai models needs provider url.
-- `subscription` features uses SQLite just need a path folder.
-
-refer to [.env.example](https://github.com/AhmedEhab-SG/disaity/tree/main/.env.example)
-to follow the default env key, you can still pass you custom key while building
-the client instead of the default keys.
-
-## Example
-
-Basic music bot looks like:
+And replace `src/main.rs`:
 
 ```rust
-use disaity::prelude::*;
+use disaity::{prelude::*, tokio};
 
-#[tokio::main]
+#[tokio::main(crate = "disaity::tokio")]
 async fn main() -> Result<(), Error> {
-    Binaries::ensure().await?;
-
-    let data = DataBuilder::new()
-        .with_config(
-            ConfigBuilder::new()
-                .with_info(Info::new().with_prefix("!"))
-                .with_persona(Persona::new(Preset::Emilia))
-                .build(),
-        )
-        .build()
-        .await?;
-
-    Client::new()
-        .with_feature(Commands::music())
-        .with_feature(Commands::other())
-        .with_data(data)
-        .run()
-        .await
+    Client::new().with_command(CommandId::Ping).run().await
 }
 ```
 
-Or test an [example](crates/disaity/examples/basic.rs)
+`cargo run`, then type `!ping` in your server. [Your First Bot](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/first-bot.md) takes it from there to a music bot.
 
-```bash
+## Examples
+
+```sh
 git clone https://github.com/AhmedEhab-SG/disaity
 cd disaity
-cp .env.example .env    # then fill in CLIENT_TOKEN
+cp .env.example .env        # then fill in CLIENT_TOKEN
 
-cargo run --example basic -- --install bin    # fills bin/, no token needed
 cargo run --example basic
 ```
 
-View [full examples](crates/disaity/examples)
-on how to setup and use disiaty with its builtin features to make you custom charature bot.
+| Example                                                   | What it shows                                                        |
+| --------------------------------------------------------- | -------------------------------------------------------------------- |
+| [basic](crates/disaity/examples/basic.rs)                 | the smallest bot, with one command                                   |
+| [with_cmds](crates/disaity/examples/with_cmds.rs)         | your own command, with subcommands                                   |
+| [default](crates/disaity/examples/default.rs)             | everything built in, so it needs every key in `.env`                 |
+| [multi_persona](crates/disaity/examples/multi_persona.rs) | two bots in one program, each with its own token, prefix and persona |
 
-> [!NOTE]
-> Make sure to add to ensure the bin are loaded or it will fail on runetime
-> when trying to use the target binaray.
->
-> ```rust
-> Binaries::ensure().await?; // looks in this order to find the bin
-> ```
+`default` and `multi_persona` play music, so run them once with `-- -bi` to download ffmpeg and yt-dlp. See [Binaries](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/cli/binaries.md).
 
-## Default Features
+## What's in it
 
-**Playing music from any provider.** Playback goes through `yt-dlp` and
-FFmpeg, YouTube, SoundCloud and Spotify defaults `yt-dlp`.
+**Music.** YouTube and SoundCloud links, playlists, Spotify links matched on YouTube, or plain search text. It plays through yt-dlp, which disaity can download for you.
 
-**Has it's own personality.** Personas are TOML, a system prompt for the AI;
-point `Persona::from_file_over` at your own file to override any part or crate new.
+**Personas.** The bot's name, voice, replies and statuses live in a TOML file. Emilia and Rem come built in, and you can override any part of them.
 
-**Chat and asists you** Talks to any ai using the persona's as a character.
-The ai could excute what you need, It needs `AI_URL` register `Commands::chat()`
+**Chat.** `ask` talks to any AI model as the persona. `assist` reads a casual request and runs the bot's own commands for it, and asks you first before anything like a kick.
 
-**Manage, handling server for you** Most of the server utils and customization.
+**Server management.** Kick, move members between voice channels, give and take roles, with Discord's role rules checked first.
 
-**Subscriptions events.** A persistent tasks keeps running on background,
-It needs `DB_PATH` to save it's options.
+**Subscriptions.** Background feeds a server signs up for. Free games from every store is built in, saved in SQLite.
 
-## Building
+## Contributing
 
-### Unix
-
-```bash
-# Head over to https://rust-lang.org and install `rustup` or
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-# install toolchain stable
-rustup toolchain install stable
-```
-
-C compiler toolchain, and CMake is needed too.
-
-#### Linux
-
-```bash
-sudo apt install build-essential cmake          # Debian/Ubuntu
-
-# sudo dnf install @development-tools cmake     # Fedora
-# sudo pacman -S base-devel cmake               # Arch
-```
-
-#### macOS
-
-```bash
-# clang: linker and C compiler
-xcode-select --install
-
-# install cmake
-brew install cmake
-```
-
-### Windows
-
-#### Install Rust and CMake
-
-```powershell
-winget install -e --id Rustlang.Rustup
-
-# install cmake
-winget install -e --id Kitware.CMake
-```
-
-On windows there is two options using VisualSudio build tool or gnu
-
-#### **MSVC** — Rustup's default toolchain:
-
-```powershell
-# install msvc default on windows
-rustup toolchain install stable
-rustup default stable-x86_64-pc-windows-msvc
-
-# install VS build tools
-winget install --id Microsoft.VisualStudio.2022.BuildTools `
-  --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
-
-```
-
-#### **MinGW** — Using gnu toolchain:
-
-```powershell
-# install toolchain gnu and default it
-rustup toolchain install stable-x86_64-pc-windows-gnu
-rustup default stable-x86_64-pc-windows-gnu
-
-# isntall MinGW-w64 GCC (gcc, as, ld, mingw32-make)
-winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
-```
-
-### Build
-
-Open a new shell after installing then build
-
-```bash
-cargo build
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md).

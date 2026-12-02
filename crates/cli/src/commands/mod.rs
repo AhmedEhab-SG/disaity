@@ -8,7 +8,7 @@ pub(crate) use {bin::BinAction, completions::Completions};
 /// Every command can be used in in `commands/`.
 #[derive(Debug, Subcommand)]
 pub(crate) enum Action {
-    // Install or update bin files
+    /// Download or update bins
     #[command(subcommand, short_flag = 'b', long_flag = "bin")]
     Bin(BinAction),
 

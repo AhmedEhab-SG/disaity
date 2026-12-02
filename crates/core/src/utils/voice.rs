@@ -14,7 +14,7 @@ pub trait VoiceUtils {
     async fn get_or_join_voice(&self) -> Result<Arc<Mutex<Call>>, Error>;
 }
 
-// TODO move out VoiceUitls to voice mod
+// TODO: move out VoiceUitls to voice mod adj its structure
 #[async_trait]
 impl VoiceUtils for Utils<'_> {
     async fn get_or_join_voice(&self) -> Result<Arc<Mutex<Call>>, Error> {

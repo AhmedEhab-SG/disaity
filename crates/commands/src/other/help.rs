@@ -173,7 +173,8 @@ pub async fn help(ctx: Context<'_>) -> Result<(), Error> {
 
         let prefix = &ctx_data.config.info.prefix;
 
-        //TODO could use a clean up
+        //TODO: could use a clean up
+        // TODO: add also link for inviting with info permissions
         interaction
             .create_response(
                 serenity_context,

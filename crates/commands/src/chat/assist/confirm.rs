@@ -83,10 +83,10 @@ impl Confirm {
                 .await?;
         }
 
-        let status = match (&press, approved) {
-            (None, _) => "timed out, nothing was run",
-            (_, true) => "confirmed",
-            (_, false) => "cancelled, discard actions",
+        let (status, color) = match (&press, approved) {
+            (None, _) => ("timed out, nothing was run", colors.error),
+            (_, true) => ("confirmed", colors.success),
+            (_, false) => ("cancelled, discard actions", colors.error),
         };
 
         // drop the buttons so the plan can't be approved twice
@@ -94,7 +94,7 @@ impl Confirm {
             .edit(
                 ctx,
                 CreateReply::default()
-                    .embed(embed.footer(CreateEmbedFooter::new(status)))
+                    .embed(embed.footer(CreateEmbedFooter::new(status)).color(color))
                     .components(Vec::new()),
             )
             .await?;

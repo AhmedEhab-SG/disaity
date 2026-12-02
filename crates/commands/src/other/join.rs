@@ -28,7 +28,7 @@ pub async fn join(ctx: Context<'_>) -> Result<(), Error> {
     }
 
     call_lock
-        .deafen(Some(ctx.author().id.into()) != ctx.data().config.info.owner.as_ref().map(|o| o.id))
+        .deafen(ctx.data().config.info.deafen_for(ctx.author().id.get()))
         .await?;
 
     drop(typing);

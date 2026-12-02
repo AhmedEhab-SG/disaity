@@ -8,7 +8,7 @@ mod utils;
 pub use assets::{Assets, Platform, Provider};
 pub use commands::{AiAccess, Bin, Category, CommandId, CommandRegistry, Needs};
 pub use env::{Env, LogLevel};
-pub use info::Info;
+pub use info::{Info, Owner};
 pub use persona::{ActivityType, Persona, Preset, Status};
 
 #[derive(Default, Debug)]

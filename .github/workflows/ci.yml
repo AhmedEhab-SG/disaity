@@ -35,7 +35,7 @@ jobs:
           RUSTDOCFLAGS: -D warnings
 
   # Proves the framework still builds for someone who only runs `cargo add
-  # disaity`, without the workspace's `.cargo/config.toml` in scope.
+  # disaity`, from outside this workspace.
   minimal-consumer:
     name: Consumer build
     runs-on: ubuntu-latest

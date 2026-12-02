@@ -1,6 +1,6 @@
 use std::{str::FromStr, sync::Arc};
 
-use disaity_config::{AiAccess, CommandId, CommandRegistry, Config};
+use disaity_config::{AiAccess, CommandId, CommandRegistry, Config, Needs};
 use poise::{Command, command};
 
 use crate::{CommandMeta, Context, Data, Error, Handler};
@@ -84,8 +84,16 @@ pub trait SubscriptionModule: Send + Sync + 'static {
     fn clear(&self) -> Command<Data, Error>;
     fn status(&self) -> Command<Data, Error>;
     fn handlers(&self) -> Vec<Arc<dyn Handler>>;
+
     fn enabled(&self, _config: &Config) -> bool {
         true
+    }
+
+    fn needs(&self) -> Needs {
+        Needs {
+            db: true,
+            ..Needs::default()
+        }
     }
 }
 
@@ -116,7 +124,13 @@ impl<S: SubscriptionModule> Feature for AsSubscription<S> {
 
         parent.subcommand_required = true;
 
-        vec![parent.decorate(&data.config.commands_registry)]
+        let mut parent = parent.decorate(&data.config.commands_registry);
+
+        let meta = CommandMeta::in_slot(&mut parent.custom_data);
+
+        meta.needs = meta.needs.clone().merge(&self.0.needs());
+
+        vec![parent]
     }
 
     fn handlers(&self) -> Vec<Arc<dyn Handler>> {
@@ -162,9 +176,9 @@ impl FeatureBuilder {
         self
     }
 
-    pub fn with_hanlders(mut self, hanlders: impl IntoIterator<Item = impl Handler>) -> Self {
+    pub fn with_handlers(mut self, handlers: impl IntoIterator<Item = impl Handler>) -> Self {
         self.handlers.extend(
-            hanlders
+            handlers
                 .into_iter()
                 .map(|handler| Arc::new(handler) as Arc<dyn Handler>),
         );

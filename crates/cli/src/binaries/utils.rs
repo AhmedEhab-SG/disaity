@@ -26,7 +26,9 @@ impl Caller {
             (Self::Global, None) => BinUtils::env_home()
                 .with_context(|| format!("need specific path use --path <DIR>, or set {HOME}")),
 
-            (Self::Client, None) => BinUtils::env_home().map_or_else(BinUtils::exe_dir, Ok),
+            (Self::Client, None) => BinUtils::env_home()
+                .or_else(BinUtils::cargo_root)
+                .map_or_else(BinUtils::exe_dir, Ok),
 
             (Self::Client, Some(_)) => {
                 bail!("bin has fixed place at root directory, drop --path or set {HOME}")
@@ -43,6 +45,18 @@ impl BinUtils {
         env::var_os(HOME)
             .filter(|home| !home.is_empty())
             .map(PathBuf::from)
+    }
+
+    /// when `cargo run` or `cargo test` the workspace root, neast folder with `Cargo.lock`
+    fn cargo_root() -> Option<PathBuf> {
+        let manifest = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR")?);
+
+        let root = manifest
+            .ancestors()
+            .find(|dir| dir.join("Cargo.lock").is_file())
+            .map(Path::to_path_buf);
+
+        root.or(Some(manifest))
     }
 
     /// The folder this program's exe is in.

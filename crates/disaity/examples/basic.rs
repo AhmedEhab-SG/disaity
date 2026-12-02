@@ -1,4 +1,4 @@
-//! The smallest useful bot: music, chat and the default persona.
+//! The smallest bot: one command and the default persona.
 //!
 //! ```sh
 //! cp .env.example .env                        # then fill in CLIENT_TOKEN

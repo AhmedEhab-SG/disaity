@@ -35,11 +35,12 @@ pub async fn play(
 
     let mut call_lock = call.lock().await;
 
-    if Some(ctx.author().id.into()) != ctx.data().config.info.owner.to_owned().map(|o| o.id)
-        && call_lock.queue().is_empty()
-    {
-        call_lock.deafen(true).await?;
+    if call_lock.queue().is_empty() {
+        call_lock
+            .deafen(ctx.data().config.info.deafen_for(ctx.author().id.get()))
+            .await?;
     }
+
     // free the call to prevent stucking until the fetching happens
     drop(call_lock);
 
