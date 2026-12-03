@@ -47,7 +47,8 @@ impl BinUtils {
             .map(PathBuf::from)
     }
 
-    /// when `cargo run` or `cargo test` the workspace root, neast folder with `Cargo.lock`
+    /// The workspace root when started by `cargo run` or `cargo test`: the nearest
+    /// folder with a `Cargo.lock`, or the crate's own folder if there isn't one.
     fn cargo_root() -> Option<PathBuf> {
         let manifest = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR")?);
 

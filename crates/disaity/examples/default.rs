@@ -1,4 +1,4 @@
-//! Includes all the default features enabled refer to env docs to run it and install bin.
+//! Includes all the default features enabled refer to the env page in the guide to run it and install bin.
 //!
 //! ```sh
 //! cp .env.example .env                        # then fill all needed tokens

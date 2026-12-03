@@ -2,22 +2,15 @@
 
 This page gets a bot answering with `!ping`, then we turn it into a music bot.
 
-## 1. Make the bot on Discord
+## 1. Add the token
 
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and create an application.
-2. In **Bot**, press **Reset Token** and copy the token.
-3. Still in **Bot**, turn on **Server Members Intent** and **Message Content Intent**. Disaity asks for both, and Discord refuses the connection if they're off.
-4. In **OAuth2**, open the URL generator, tick `bot` and `applications.commands`, pick the permissions your bot needs, and open the link to add the bot to your server.
-
-## 2. Add the token
-
-After [Installation](installation.md), create a `.env`. Add `.env` to `.gitignore`:
+After [Installation](installation.md), create a `.env`.:
 
 ```sh
 CLIENT_TOKEN=paste-your-token-here
 ```
 
-## 3. Write the bot
+## 2. Write the bot
 
 In `src/main.rs`:
 
@@ -41,7 +34,7 @@ cargo run
 
 Once the bot is online, type `!ping` or `/ping` in your server and it answers `Pong!`.
 
-## 4. Make it play music
+## 3. Make it play music
 
 Swap the one command for every music command, plus `help`, `join`, `leave` and `ping`:
 

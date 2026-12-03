@@ -56,8 +56,6 @@ rustup default stable-x86_64-pc-windows-gnu
 winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
 ```
 
-Open a new terminal after installing, so the new `PATH` is picked up.
-
 ## For music
 
 Install [Node.js](https://nodejs.org). yt-dlp needs it for YouTube. ffmpeg and yt-dlp themselves can be downloaded by disaity CLI, see [Binaries](cli/binaries.md).

@@ -4,10 +4,10 @@
 <h3>Disaity</h3>
 
 <p>
-    A Rust framework for building Discord music and chat bots, on top of
-    <a href="https://github.com/serenity-rs/serenity" target="_blank">serenity</a>,
-    <a href="https://github.com/serenity-rs/poise" target="_blank">poise</a> and
-    <a href="https://github.com/serenity-rs/songbird" target="_blank">songbird</a>.
+    A batteries-included Rust framework for Discord bots, on top of
+    <a href="https://github.com/serenity-rs/serenity" target="_blank">serenity</a> and
+    <a href="https://github.com/serenity-rs/poise" target="_blank">poise</a>,
+    with built-in commands.
 </p>
 
 </div>
@@ -18,28 +18,27 @@
 [![Status](https://img.shields.io/badge/status-experimental-7c1f1f?logo=labex&logoColor=white)](<>)
 [![crates.io](https://img.shields.io/crates/v/disaity?style=flat-square&color=D4AF37&logo=rust)](https://crates.io/crates/disaity)
 [![docs.rs](https://img.shields.io/docsrs/disaity?style=flat-square&logo=docsdotrs)](https://docs.rs/disaity)
+[![Guide](https://img.shields.io/badge/guide-mdBook-blue?style=flat-square&logo=mdbook)](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/SUMMARY.md)
 [![Rust Version](https://img.shields.io/badge/rust-latest-orange?logo=rust&logoColor=orange)](https://www.rust-lang.org)
 
 </div>
 
 <br/>
 
-Disaity gives you a Discord bot that plays music, talks in character with any AI model, helps run your server, and posts free game giveaways. You pick the parts you want, and write your own commands next to them as plain poise commands.
-
 > [!NOTE]
 > Disaity is experimental. It works, but the API will still change.
 
 ## Documentation
 
-The guide is in [docs/](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/SUMMARY.md). It starts with a bot that answers `!ping` and goes through the client, personas, every built-in command, AI, subscriptions and the `disaity` command.
+Look at [Guide](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/SUMMARY.md). It goes throw all the framework features.
 
-To see how it works inside, read [ARCHITECTURE.md](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).
+To understand the code structure, read [Architecture](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).
 
-## Getting started
+## Quick startup
 
-You need Rust, a C compiler and CMake, and Node.js for music. [Installation](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/installation.md) has the commands for each OS.
+You need Rust, a C compiler and CMake see [Installation](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/installation.md).
 
-Disaity isn't on crates.io yet, because it waits on the next poise release. Add it from git:
+Add it from git (until it releases on crate.io):
 
 ```sh
 cargo new my-bot && cd my-bot
@@ -63,7 +62,7 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-`cargo run`, then type `!ping` in your server. [Your First Bot](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/first-bot.md) takes it from there to a music bot.
+`cargo run`, then type `!ping` in your server. [Your First Bot](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/first-bot.md) takes it from there to a music bot.
 
 ## Examples
 
@@ -75,27 +74,26 @@ cp .env.example .env        # then fill in CLIENT_TOKEN
 cargo run --example basic
 ```
 
-| Example                                                   | What it shows                                                        |
-| --------------------------------------------------------- | -------------------------------------------------------------------- |
-| [basic](crates/disaity/examples/basic.rs)                 | the smallest bot, with one command                                   |
-| [with_cmds](crates/disaity/examples/with_cmds.rs)         | your own command, with subcommands                                   |
-| [default](crates/disaity/examples/default.rs)             | everything built in, so it needs every key in `.env`                 |
-| [multi_persona](crates/disaity/examples/multi_persona.rs) | two bots in one program, each with its own token, prefix and persona |
+For more see [examples](https://github.com/AhmedEhab-SG/disaity/blob/main/crates/disaity/examples)
 
-`default` and `multi_persona` play music, so run them once with `-- -bi` to download ffmpeg and yt-dlp. See [Binaries](https://github.com/AhmedEhab-SG/disaity/blob/main/docs/src/cli/binaries.md).
+Some examples like `default` play music, so it needs some bins you can run `-- -bi` to download them. See [Binaries](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/cli/binaries.md).
 
-## What's in it
+## Built-in
 
-**Music.** YouTube and SoundCloud links, playlists, Spotify links matched on YouTube, or plain search text. It plays through yt-dlp, which disaity can download for you.
+**Music.** Can play YouTube and SoundCloud playlists by plain text or links.
 
-**Personas.** The bot's name, voice, replies and statuses live in a TOML file. Emilia and Rem come built in, and you can override any part of them.
+**Personas.** The bot's behaves with specific character can be configured or created.
 
-**Chat.** `ask` talks to any AI model as the persona. `assist` reads a casual request and runs the bot's own commands for it, and asks you first before anything like a kick.
+**Chat.** Register an AI to talk to your choosen character and take actions or manage on servers built-in commands or your created.
 
-**Server management.** Kick, move members between voice channels, give and take roles, with Discord's role rules checked first.
+**Server management.** Commands to manage server and it's memebers.
 
-**Subscriptions.** Background feeds a server signs up for. Free games from every store is built in, saved in SQLite.
+**Subscriptions.** A group of persistent handlers with subcommands to run a events.
+
+## Features and Imporvments
+
+See [Roadmap](./ROADMAP.md)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [Contributing](./CONTRIBUTING.md).

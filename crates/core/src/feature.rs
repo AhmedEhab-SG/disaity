@@ -100,9 +100,7 @@ pub trait SubscriptionModule: Send + Sync + 'static {
 pub struct AsSubscription<S: SubscriptionModule>(pub S);
 
 impl<S: SubscriptionModule> AsSubscription<S> {
-    // the parent every subscription gets. it never runs: slash can't call it alone,
-    // and a bare prefix call gets poise's "pick a subcommand" reply.
-    // the doc line is the slash description of subscriptions that aren't in commands.json
+    // the parent every subscription gets. never called alone
     /// Set up, clear or check this subscription.
     #[command(slash_command, prefix_command, guild_only, category = "subscription")]
     async fn subscription(_ctx: Context<'_>) -> Result<(), Error> {
