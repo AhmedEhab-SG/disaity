@@ -1,18 +1,20 @@
 # Personas
 
-A persona is who the bot is: its name, how it talks to the AI, the lines it says on events, its embed colors and its statuses. It's a TOML file to be easily configred.
+A persona is who the bot is: its name, how it talks to the AI, the lines it says on events, its embed colors and its status.
 
-Choose any build-in persona and change it as you like.
+Choose any build-in persona.
 
 ```rust
 use disaity::prelude::*;
 
-let persona = Persona::new(Preset::Rem);
+let persona = Persona::new(Preset::Bot);
 ```
+
+Check on [persona](https://github.com/AhmedEhab-SG/disaity/blob/main/crates/config/default/personas) to pick from.
 
 Pass it with `ConfigBuilder::with_persona`, see [Data and Config](../core/data.md).
 
-## Your own persona
+## Custom persona
 
 Easiest way is to pick a preset and only write what's different:
 
@@ -40,7 +42,7 @@ use std::path::Path;
 
 use disaity::prelude::*;
 
-let persona = Persona::new(Preset::Emilia).from_file_over(Path::new("rin.toml"))?;
+let persona = Persona::new(Preset::Bot).from_file_over(Path::new("rin.toml"))?;
 ```
 
 Every key you leave out keeps the preset's value. What list you add replaces the whole list.
@@ -74,7 +76,3 @@ Every key you leave out keeps the preset's value. What list you add replaces the
 The built-in commands and handlers pick their lines and colors from these, so changing the persona changes how all of them talk.
 
 Every event key is a list, and each time the bot picks one line at random.
-
-Colors are plain numbers. TOML takes hex, so `accent = 0xE6928C` works.
-
-A status has a `name`, an `activity_type` (`playing`, `listening`, `watching`, `competing` or `streaming`), and a `url` if it's `streaming`.

@@ -2,6 +2,7 @@ use std::{fs, path::Path};
 
 use rand::seq::IndexedRandom;
 use serde::{Deserialize, Serialize};
+use strum::VariantArray;
 use toml::Value;
 
 use super::utils::{ConfigError, Merge};
@@ -96,24 +97,31 @@ pub enum ActivityType {
     Streaming,
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, VariantArray)]
 pub enum Preset {
+    #[default]
+    Bot,
     Emilia,
     Rem,
+    Ram,
+    Beatrice,
 }
 
 impl Preset {
     pub fn raw(self) -> &'static str {
         match self {
+            Self::Bot => include_str!("../default/personas/bot.toml"),
             Self::Emilia => include_str!("../default/personas/emilia.toml"),
             Self::Rem => include_str!("../default/personas/rem.toml"),
+            Self::Ram => include_str!("../default/personas/ram.toml"),
+            Self::Beatrice => include_str!("../default/personas/beatrice.toml"),
         }
     }
 }
 
 impl Default for Persona {
     fn default() -> Self {
-        Self::new(Preset::Emilia)
+        Self::new(Preset::default())
     }
 }
 

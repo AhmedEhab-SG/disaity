@@ -44,11 +44,11 @@ async fn main() -> Result<(), Error> {
         .with_handler(StatusHandler)
         .with_data(data);
 
-    let handle_emilia = tokio::spawn(client.run());
+    let handle_bot = tokio::spawn(client.run());
     let handle_rem = tokio::spawn(client_alt.run());
 
-    let (thread_emilia, thread_rem) = tokio::try_join!(handle_emilia, handle_rem)?;
-    thread_emilia?;
+    let (thread_bot, thread_rem) = tokio::try_join!(handle_bot, handle_rem)?;
+    thread_bot?;
     thread_rem?;
 
     Ok(())
