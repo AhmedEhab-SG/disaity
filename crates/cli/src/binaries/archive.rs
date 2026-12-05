@@ -45,7 +45,7 @@ impl<'a> Archive<'a> {
         result
     }
 
-    /// `tar` reads both formats and ships with every Unix and with Windows since
+    /// `tar` reads both formats
     fn extract(&self, into: &Path) -> Result<()> {
         let status = Command::new("tar")
             .arg("-xf")

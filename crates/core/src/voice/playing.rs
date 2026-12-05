@@ -151,10 +151,10 @@ impl NowPlaying {
 pub(super) struct PlayingEvent;
 
 impl RegisterVoiceEvent for PlayingEvent {
-    async fn register(call: &mut Call, cx: &VoiceEventCtx) {
+    async fn register(call: &mut Call, ctx: &VoiceEventCtx) {
         let now_playing = NowPlaying {
-            http: cx.http.clone(),
-            channel_id: cx.text_channel_id,
+            http: ctx.http.clone(),
+            channel_id: ctx.text_channel_id,
             queue: call.queue().clone(),
             current: Arc::default(),
         };

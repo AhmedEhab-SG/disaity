@@ -11,7 +11,7 @@ use serenity::builder::{
 use serenity::{all::Context as SerenityContext, model::id::RoleId};
 
 use disaity_config::{Assets, Platform};
-use disaity_core::{Error, Handler, HandlerCx};
+use disaity_core::{Error, Handler, HandlerCtx};
 
 use super::store::{FreeGamesStore, FreeGamesStoreInfo};
 
@@ -19,21 +19,21 @@ pub struct FreeGamesHandler;
 
 #[async_trait]
 impl Handler for FreeGamesHandler {
-    async fn setup(&self, cx: &HandlerCx<'_>) -> Result<(), Error> {
-        let Some(db) = cx.data.db.as_ref() else {
+    async fn setup(&self, ctx: &HandlerCtx<'_>) -> Result<(), Error> {
+        let Some(db) = ctx.data.db.as_ref() else {
             return Ok(());
         };
 
         let store = FreeGamesStore::new(db.pool.clone());
         store.init().await?;
 
-        let color = cx.data.config.persona.interactions.colors.accent;
-        let assets = cx.data.config.assets.clone();
+        let color = ctx.data.config.persona.interactions.colors.accent;
+        let assets = ctx.data.config.assets.clone();
 
         FreeGamesWorker {
-            ctx: cx.serenity.clone(),
+            ctx: ctx.serenity.clone(),
             store,
-            http: cx.data.http.clone(),
+            http: ctx.data.http.clone(),
             color,
             assets,
         }

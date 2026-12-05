@@ -23,9 +23,8 @@ static FFMPEG_FOUND: OnceCell<ResolvedBinary> = OnceCell::const_new();
 static YTDLP_FOUND: OnceCell<ResolvedBinary> = OnceCell::const_new();
 
 impl Binaries {
-    /// Find every binary the bot runs, once per process. Two clients starting
-    /// together share one search. A failed search isn't kept, so the next call
-    /// searches again.
+    /// Find every binary the bot runs, once per proces.
+    /// locks until finishes, rest will try to init it again
     pub async fn ensure(bins: &[Bin]) -> Result<()> {
         let home = Caller::Client.home(None)?;
 

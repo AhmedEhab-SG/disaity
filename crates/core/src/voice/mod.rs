@@ -19,7 +19,7 @@ pub struct VoiceEventCtx {
 }
 
 pub trait RegisterVoiceEvent {
-    async fn register(call_lock: &mut Call, cx: &VoiceEventCtx);
+    async fn register(call_lock: &mut Call, ctx: &VoiceEventCtx);
 }
 
 impl VoiceEventCtx {

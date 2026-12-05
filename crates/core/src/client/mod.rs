@@ -16,7 +16,7 @@ use super::{
 };
 
 use event::{Handlers, dispatch};
-pub use handler::{Handler, HandlerCx};
+pub use handler::{Handler, HandlerCtx};
 use tracer::{Traced, Tracer};
 
 pub struct Client {
@@ -57,13 +57,8 @@ impl Client {
         Self::default()
     }
 
-    pub fn with_intents(mut self, intents: GatewayIntents) -> Self {
-        self.intents |= intents;
-        self
-    }
-
-    pub fn without_intents(mut self, intents: GatewayIntents) -> Self {
-        self.intents.remove(intents);
+    pub fn intents(mut self, intents: GatewayIntents) -> Self {
+        self.intents = intents;
         self
     }
 
@@ -220,7 +215,7 @@ impl Client {
                             tracing::error!("couldn't register the slash command, Discord keeps the old ones: {error}");
                         };
 
-                        let cx = HandlerCx {
+                        let ctx = HandlerCtx {
                             serenity: ctx,
                             shard_manager: framework.shard_manager().clone(),
                             data: &data,
@@ -235,7 +230,7 @@ impl Client {
                         );
 
                         for handler in &handlers {
-                            if let Err(error) = handler.setup(&cx).await {
+                            if let Err(error) = handler.setup(&ctx).await {
                                 tracing::error!("a handler's setup failed: {error}");
                             }
                         }

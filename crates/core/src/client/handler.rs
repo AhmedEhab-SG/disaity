@@ -8,7 +8,7 @@ use serenity::{
 
 use super::{Data, Error};
 
-pub struct HandlerCx<'a> {
+pub struct HandlerCtx<'a> {
     pub serenity: &'a SerenityContext,
     pub shard_manager: Arc<ShardManager>,
     pub data: &'a Data,
@@ -17,12 +17,12 @@ pub struct HandlerCx<'a> {
 #[async_trait]
 pub trait Handler: Send + Sync + 'static {
     /// runs once, after the bot is ready and the commands are registered
-    async fn setup(&self, _cx: &HandlerCx<'_>) -> Result<(), Error> {
+    async fn setup(&self, _ctx: &HandlerCtx<'_>) -> Result<(), Error> {
         Ok(())
     }
 
     /// runs for every discord event after setup, match the ones you want
-    async fn event(&self, _cx: &HandlerCx<'_>, _event: &FullEvent) -> Result<(), Error> {
+    async fn event(&self, _ctx: &HandlerCtx<'_>, _event: &FullEvent) -> Result<(), Error> {
         Ok(())
     }
 }

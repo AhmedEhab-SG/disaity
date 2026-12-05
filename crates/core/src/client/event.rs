@@ -8,7 +8,7 @@ use std::sync::Arc;
 use poise::FrameworkContext;
 use serenity::{all::FullEvent, prelude::TypeMapKey};
 
-use super::{Data, Error, Handler, HandlerCx};
+use super::{Data, Error, Handler, HandlerCtx};
 
 /// the handler list, kept in serenity's per-bot type map where the event hook can reach it
 pub(super) struct Handlers;
@@ -32,7 +32,7 @@ pub(super) async fn dispatch(
         .cloned()
         .unwrap_or_default();
 
-    let cx = HandlerCx {
+    let ctx = HandlerCtx {
         serenity: framework.serenity_context,
         shard_manager: framework.shard_manager(),
         data: framework.user_data,
@@ -40,7 +40,7 @@ pub(super) async fn dispatch(
 
     for handler in &handlers {
         // one broken handler shouldn't stop the rest from seeing the event
-        if let Err(error) = handler.event(&cx, event).await {
+        if let Err(error) = handler.event(&ctx, event).await {
             tracing::error!(event = event.snake_case_name(), "a handler failed: {error}");
         }
     }
@@ -57,7 +57,7 @@ pub(super) async fn dispatch(
 // #[async_trait]
 // impl EventHandler for Events {
 //     async fn dispatch(&self, ctx: &SerenityContext, event: &FullEvent) {
-//         let cx = HandlerCx {
+//         let ctx = HandlerCtx {
 //             serenity: ctx,
 //             data: ctx.data_ref::<Data>(),
 //         };
@@ -69,7 +69,7 @@ pub(super) async fn dispatch(
 //         }
 //
 //         for handler in &self.handlers {
-//             if let Err(error) = handler.event(&cx, event).await {
+//             if let Err(error) = handler.event(&ctx, event).await {
 //                 tracing::error!(event = event.snake_case_name(), "a handler failed: {error}");
 //             }
 //         }

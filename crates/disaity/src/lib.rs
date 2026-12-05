@@ -39,7 +39,7 @@ pub use config::{
 };
 pub use core::{
     AiAgent, AiUrl, AsSubscription, Client, CommandMeta, Context, ContextExt, Data, DataBuilder,
-    Database, Decorate, Error, ErrorExt, Feature, FeatureBuilder, Handler, HandlerCx,
+    Database, Decorate, Error, ErrorExt, Feature, FeatureBuilder, Handler, HandlerCtx,
     ReactionUtils, SubscriptionModule, TrackMetadata, VoiceUtils, genai, poise, reply, reqwest,
     say, send, serde, serenity, songbird, sqlx, tokio,
 };

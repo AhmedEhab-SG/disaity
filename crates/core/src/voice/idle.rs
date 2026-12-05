@@ -72,12 +72,12 @@ impl IdleEvent {
 }
 
 impl RegisterVoiceEvent for IdleEvent {
-    async fn register(call: &mut Call, cx: &VoiceEventCtx) {
+    async fn register(call: &mut Call, ctx: &VoiceEventCtx) {
         let check = IdleCheck {
             timer: IdleTimer::default(),
-            manager: cx.manager.clone(),
-            guild_id: cx.guild_id,
-            cache: cx.cache.clone(),
+            manager: ctx.manager.clone(),
+            guild_id: ctx.guild_id,
+            cache: ctx.cache.clone(),
             queue: call.queue().clone(),
         };
 

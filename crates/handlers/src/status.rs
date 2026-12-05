@@ -4,14 +4,14 @@ use serenity::{all::ActivityData, async_trait, gateway::ShardManager};
 use tokio::time::sleep;
 
 use disaity_config::{ActivityType, Status};
-use disaity_core::{Error, Handler, HandlerCx};
+use disaity_core::{Error, Handler, HandlerCtx};
 
 pub struct StatusHandler;
 
 #[async_trait]
 impl Handler for StatusHandler {
-    async fn setup(&self, cx: &HandlerCx<'_>) -> Result<(), Error> {
-        let statuses: Vec<ActivityData> = cx
+    async fn setup(&self, ctx: &HandlerCtx<'_>) -> Result<(), Error> {
+        let statuses: Vec<ActivityData> = ctx
             .data
             .config
             .persona
@@ -25,7 +25,7 @@ impl Handler for StatusHandler {
             return Ok(());
         }
 
-        Self::start_status_loop(cx.shard_manager.clone(), statuses);
+        Self::start_status_loop(ctx.shard_manager.clone(), statuses);
         Ok(())
     }
 }

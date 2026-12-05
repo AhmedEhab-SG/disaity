@@ -54,7 +54,7 @@ impl VoiceUtils for Utils<'_> {
         };
 
         if is_new_call {
-            let cx = VoiceEventCtx {
+            let ctx = VoiceEventCtx {
                 guild_id,
                 manager,
                 text_channel_id: self.ctx.channel_id(),
@@ -64,7 +64,7 @@ impl VoiceUtils for Utils<'_> {
 
             let mut call_lock = call.lock().await;
 
-            cx.register_all(&mut call_lock).await;
+            ctx.register_all(&mut call_lock).await;
         }
 
         Ok(call)

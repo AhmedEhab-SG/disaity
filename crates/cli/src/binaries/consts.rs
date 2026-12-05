@@ -2,7 +2,8 @@ use super::spec::{BinarySpec, Download};
 
 pub(super) const BIN_DIR: &str = "bin";
 
-/// Names a single directory that holds `bin/`, skipping the usual search.
+//TODO: this will handled better to has one dir for whole app
+/// Parent dir that holds `bin/`.
 pub(super) const HOME: &str = "DISAITY_HOME";
 
 pub const FFMPEG: BinarySpec = BinarySpec {

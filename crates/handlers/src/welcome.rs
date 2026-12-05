@@ -3,24 +3,24 @@ use serenity::{
     async_trait,
 };
 
-use disaity_core::{Error, Handler, HandlerCx};
+use disaity_core::{Error, Handler, HandlerCtx};
 
 /// greets new members in the server's system channel
 pub struct WelcomeHandler;
 
 #[async_trait]
 impl Handler for WelcomeHandler {
-    async fn event(&self, cx: &HandlerCx<'_>, event: &FullEvent) -> Result<(), Error> {
+    async fn event(&self, ctx: &HandlerCtx<'_>, event: &FullEvent) -> Result<(), Error> {
         let FullEvent::GuildMemberAddition { new_member } = event else {
             return Ok(());
         };
 
         let channel = new_member
             .guild_id
-            .to_guild_cached(cx.serenity)
+            .to_guild_cached(ctx.serenity)
             .and_then(|guild| guild.system_channel_id);
 
-        let line = cx
+        let line = ctx
             .data
             .config
             .persona
@@ -35,7 +35,7 @@ impl Handler for WelcomeHandler {
         };
 
         channel
-            .say(cx.serenity, format!("{} {line}", new_member.mention()))
+            .say(ctx.serenity, format!("{} {line}", new_member.mention()))
             .await?;
 
         Ok(())

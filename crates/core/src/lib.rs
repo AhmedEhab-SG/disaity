@@ -19,7 +19,7 @@ pub use sqlx;
 pub use tokio;
 
 pub use agent::{AiAgent, AiUrl};
-pub use client::{Client, Handler, HandlerCx};
+pub use client::{Client, Handler, HandlerCtx};
 pub use context::{Context, ContextExt, Data, DataBuilder};
 pub use db::Database;
 pub use errors::{Error, ErrorExt};
