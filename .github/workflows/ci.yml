@@ -34,8 +34,7 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
 
-  # Proves the framework still builds for someone who only runs `cargo add
-  # disaity`, from outside this workspace.
+  # Testing `cargo add disaity`
   minimal-consumer:
     name: Consumer build
     runs-on: ubuntu-latest
