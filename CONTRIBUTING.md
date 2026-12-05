@@ -43,3 +43,7 @@ Copy `.env.example` to `.env`, fill in `CLIENT_TOKEN`, and check what you have c
 ### Commit messages
 
 Short and lowercase, saying what the change does: `add seek command`, `fix idle leave after reconnect`.
+
+```bash
+git commit -m "add seek command" -m "fix idle leave after reconnect"
+```

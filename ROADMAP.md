@@ -10,11 +10,12 @@ comes to my mind. List has no particular order.
    - [ ] log the link at startup.
 3. [ ] expose `Binaries::ffmpeg()`, and adjust `Binaries::ytdlp()`.
 4. [ ] JS runtimes other than Node.js for yt-dlp and expose it's API.
-5. [ ] Override registry commands fuction itself by registry command id
+5. [ ] Override registry commands fuction itself by registry command id (it only takes name, 'headers' rn)
    - [ ] Override subcommands in the command registry file.
 6. [ ] A separate persona line for commands that break in DMs
    - [ ] Handling errors responses from framework, external libs and custom errors.
 7. [ ] Add unit tests for whole framework
+8. [ ] Make a `with_state` indecates it gets override
 
 ---
 
@@ -30,11 +31,13 @@ This is a list of clean ups or imporvments wanted to implements
    - [ ] switch the built-in commands' `.into()` errors to it
    - [ ] answer internal errors (sqlx, reqwest, songbird) with `guild.on_error`, and log them
 3. [ ] Clean up some commands like `help` menu.
-4. [ ] Move `VoiceUtils` into the voice mod and adj its strcuture (`core/src/utils/voice.rs:17`)
+4. [ ] Move `VoiceUtils` into the voice mod and adj its strcuture.
 5. [ ] The registry's `options` options come from the function **(this may removed entirely)**
 6. [ ] The registry's `timeout` isn't getting read by all commands
 7. [ ] `Owner.url` isn't read anywhere: should be read in `help` menu or others.
 8. [ ] Make `CommandMeta::needs_of` walk throw subcommands too, so `needs` on a subcommand counts
 9. [ ] Add a command macro as a wapper around `poise` command macro to be easily imported
+10. [ ] Adjust `DISAITY_HONE` variable to align with root directory.
+11. [ ] Find a way to clean up move subscription treat from `feature.rs` without breaking cyclic.
 
 ---

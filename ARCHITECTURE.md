@@ -1,6 +1,6 @@
 # Architecture
 
-A map of the repo, how layout works. Each crate is discussed in [Guide](./guide/src/SUMMARY.md).
+A map of the repo, how layout works. Each crate is discussed in [Guide](https://github.com/AhmedEhab-SG/disaity/SUMMARY.md).
 
 ## Crates
 
