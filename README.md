@@ -84,11 +84,11 @@ Some examples like `default` play music, so it needs some bins you can run `-- -
 
 **Personas.** The bot's behaves with specific character can be configured or created.
 
-**Chat.** Register an AI to talk to your choosen character and take actions or manage on servers built-in commands or your created.
+**Chat.** Register an AI to talk to your chosen character and take actions or manage on servers built-in commands or your created.
 
-**Server management.** Commands to manage server and it's memebers.
+**Server management.** Commands to manage server and it's members.
 
-**Subscriptions.** A group of persistent handlers with subcommands to run a events.
+**Subscriptions.** A group of persistent handlers with subcommands to run events.
 
 ## Features and Imporvments
 
