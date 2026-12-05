@@ -1,8 +1,9 @@
 name: Publish
 
 on:
-  push:
-    tags: ["v*"]
+  # TODO: restore after the next poise release, crates.io refuses its git dependency
+  # push:
+  #   tags: ["v*"]
   workflow_dispatch:
     inputs:
       dry-run:
