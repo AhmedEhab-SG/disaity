@@ -36,7 +36,7 @@ To understand the code structure, read [Architecture](https://github.com/AhmedEh
 
 ## Quick startup
 
-You need Rust, a C compiler and CMake see [Installation](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/installation.md).
+You need Rust, a C compiler and CMake see [Installation](https://ahmedehab-sg.github.io/disaity/installation.html).
 
 Add it from git (until it releases on crate.io):
 
@@ -62,7 +62,7 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-`cargo run`, then type `!ping` in your server. [Your First Bot](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/first-bot.md) takes it from there to a music bot.
+`cargo run`, then type `!ping` in your server. [Your First Bot](https://ahmedehab-sg.github.io/disaity/first-bot.html) takes it from there to a music bot.
 
 ## Examples
 
@@ -76,7 +76,7 @@ cargo run --example basic
 
 For more see [examples](https://github.com/AhmedEhab-SG/disaity/blob/main/crates/disaity/examples)
 
-Some examples like `default` play music, so it needs some bins you can run `-- -bi` to download them. See [Binaries](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/cli/binaries.md).
+Some examples like `default` play music, so it needs some bins you can run `-- -bi` to download them. See [Binaries](https://ahmedehab-sg.github.io/disaity/cli/binaries.html).
 
 ## Built-in
 

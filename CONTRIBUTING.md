@@ -23,7 +23,7 @@ I know I can't verify that but everything starts with a trust.
 ## Pull requests
 
 - Open an issue first for anything bigger than a small fix, so we agree on the desgin first.
-- Read [Architecture](ARCHITECTURE.md) first. It help to understand the layout.
+- Read [Architecture](./ARCHITECTURE.md) first. It help to understand the layout.
 - Branch from `next` and open the pull request. `main` only gets released code.
 - Update `guide/src/` when you change something.
 
