@@ -12,7 +12,7 @@ They get looked at from `bin/` folder or if installed on the system, if both pre
 2. CLI copy, in `bin/` inside the bot's folder
 3. Your `PATH`.
 
-You can aslo pass a custom location for bin throw `DISAITY_HOME` which overwrite the root location.
+You can also pass a custom location for bin throw `DISAITY_HOME` which overwrite the root location.
 
 ## Downloading
 

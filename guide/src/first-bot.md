@@ -4,7 +4,7 @@ This page gets a bot answering with `!ping`, then we turn it into a music bot.
 
 ## 1. Add the token
 
-After [Installation](installation.md), create a `.env`.:
+After [Installation](./installation.md), create a `.env`.:
 
 ```sh
 CLIENT_TOKEN=paste-your-token-here
@@ -50,9 +50,9 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-`play` needs ffmpeg and yt-dlp. If you don't have them installed, disaity can download them into a `bin/` folder. With `cargo run` that folder goes in your project's root. To put it somewhere else, set `DISAITY_HOME`, see [Binaries](cli/binaries.md#the-home-folder).
+`play` needs external binaries. CLI can download them, You can also manual install on system `PATH` or somewhere else and points them with `DISAITY_HOME` then `cargo run`, see [Binaries](./cli/binaries.md#Downloading).
 
-Download them once, then run the bot:
+For CLI Download, then run the bot:
 
 ```sh
 cargo run -- -bi
@@ -67,4 +67,4 @@ Join a voice channel and type `!play lofi hip hop`.
 
 ## Next
 
-[Environment](environment.md) lists every setting `.env` can hold. [The Client](core/client.md) covers everything else you can give the client.
+Lists every setting [`.env`](./environment.md) can hold.

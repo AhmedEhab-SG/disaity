@@ -9,13 +9,13 @@ struct Hello;
 
 #[async_trait]
 impl Handler for Hello {
-    async fn event(&self, cx: &HandlerCx<'_>, event: &FullEvent) -> Result<(), Error> {
+    async fn event(&self, ctx: &HandlerCtx<'_>, event: &FullEvent) -> Result<(), Error> {
         let FullEvent::Message { new_message } = event else {
             return Ok(());
         };
 
         if new_message.content == "hello" {
-            new_message.reply(cx.serenity, "hi!").await?;
+            new_message.reply(ctx.serenity, "hi!").await?;
         }
 
         Ok(())
@@ -41,8 +41,8 @@ struct Poller;
 
 #[async_trait]
 impl Handler for Poller {
-    async fn setup(&self, cx: &HandlerCx<'_>) -> Result<(), Error> {
-        let http = cx.serenity.http.clone();
+    async fn setup(&self, ctx: &HandlerCtx<'_>) -> Result<(), Error> {
+        let http = ctx.serenity.http.clone();
 
         tokio::spawn(async move {
             // poll something, then post with `http`

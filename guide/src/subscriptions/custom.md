@@ -34,8 +34,8 @@ struct NewsPoster;
 
 #[async_trait]
 impl Handler for NewsPoster {
-    async fn setup(&self, cx: &HandlerCx<'_>) -> Result<(), Error> {
-        // create the table in cx.data.db, then spawn the loop that polls and posts
+    async fn setup(&self, ctx: &HandlerCtx<'_>) -> Result<(), Error> {
+        // create the table in ctx.data.db, then spawn the loop that polls and posts
         Ok(())
     }
 }

@@ -1,15 +1,15 @@
 # Data and Config
 
-Every command and handler can reach the bot's `Data`. It holds the config, an HTTP client, the AI and database connections when needed, and a shared state you can add.
+`Data` are passed every command and handler. It holds the config, an HTTP client, the AI and database when needed and states.
 
-| Field    | What it is                                                       |
-| -------- | ---------------------------------------------------------------- |
-| `config` | the persona, the bot info, the command registry and the env keys |
-| `http`   | a `reqwest::Client`, shared by everything that fetches           |
-| `ai`     | the [AI](ai.md) connection, `None` unless a command needs it     |
-| `db`     | the SQLite database, `None` unless a command needs it            |
+| Field    | What it is                                             |
+| -------- | ------------------------------------------------------ |
+| `config` | persona, info, registery, env and all configs needed   |
+| `http`   | a `reqwest::Client`, shared by everything that fetches |
+| `ai`     | the [AI](./ai.md) connection, Optional                 |
+| `db`     | the SQLite database, Optional                          |
 
-In a command it's `ctx.data()`. In a handler it's `cx.data`.
+In a command it's `ctx.data()`. In a handler it's `ctx.data`.
 
 ## The defaults
 
@@ -19,7 +19,7 @@ Without `with_data`, the client builds one for you, the same as:
 let data = DataBuilder::new().build().await?;
 ```
 
-That's the default persona, the `!` prefix, the built-in command registry, and the keys read from the environment.
+Data defaults to persona, `!` prefix, built-in command registry, and env keys.
 
 ## Changing the config
 
@@ -59,7 +59,7 @@ async fn main() -> Result<(), Error> {
 
 ## Your shared state
 
-`with_state` stores one value of any type, and `state::<T>()` gets it back:
+`with_state` stores one value of type any:
 
 ```rust
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -96,6 +96,4 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-There's one slot, so use `with_state` once or it will be overwrite.
-
-You only ever get a `&T`, so anything that changes needs smart pointer like `Atomic`, `Mutex` or `RwLock`.
+Multiple `with_state` gets overwrite. (will change in the future, see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md))

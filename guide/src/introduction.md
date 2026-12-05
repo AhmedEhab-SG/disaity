@@ -20,17 +20,15 @@ The `music` category has `play`, `queue`, `skip` and the rest of its commands, w
 
 ## What you need
 
-- Rust, a C compiler and CMake. See [Installation](installation.md).
+- Rust, a C compiler and CMake. See [Installation](./installation.md).
 - A Discord bot token.
-- For music, ffmpeg, yt-dlp and Node.js. Cli can download the binaries needed.
-- For chat, an AI model. A local one through Ollama works, and so do the hosted ones.
+- For music, needs external binaries and Node.js. [CLI](./cli/binaries.md) can download the bins.
+- For chat, an AI model, could be local or cloud. To setup see [.env](./environment.md).
 
 ## How this guide is laid out
 
 - **Getting Started** installs disaity and gets a bot online.
 - **Core** explains what everything else builds on: the client, its data, handlers, features, replies and AI. Read these in order.
-- **Config**, **Commands**, **Handlers**, **Subscriptions** and **CLI** each cover one crate of the workspace. They're for looking things up.
+- **Other Sections** cover each crate of the workspace. They're for looking things up.
 
-Unless a page says otherwise, every name comes from `disaity` - `lib.rs`, and most of them are in `disaity::prelude`.
-
-To find where things are in the code, read [ARCHITECTURE.md](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).
+To find out about the code layout, read [ARCHITECTURE.md](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).

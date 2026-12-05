@@ -17,7 +17,7 @@ Holds commands, handlers, and a gate that decides when it's on:
 ```rust
 use disaity::{prelude::*, tokio};
 
-/// say hi
+/// say hi command
 #[command(crate = "disaity::poise", slash_command, prefix_command)]
 async fn hi(ctx: Context<'_>) -> Result<(), Error> {
     say!(ctx, "hi!");
@@ -26,26 +26,26 @@ async fn hi(ctx: Context<'_>) -> Result<(), Error> {
 
 #[tokio::main(crate = "disaity::tokio")]
 async fn main() -> Result<(), Error> {
-    // only the Rem bot gets this
     let greetings = FeatureBuilder::new()
         .with_command(hi)
-        .with_gate(|config| config.persona.name == "Rem");
+        .with_gate(|config| config.persona.name == "Vex"); // only the name changes from default
 
     Client::new().with_feature(greetings).run().await
 }
 ```
 
-`with_command` takes the function itself, `hi` and not called.
-
 Use gate when several bots share code, or for turning something off from the config.
 
 ## Commands from features
 
-`with_command` go through the [command registry](../config/registry.md). If a command's name matches a built-in id, it takes that entry's name, aliases, description and needs only.
+`with_command` go through the [command registry](../config/registry.md).
 
 `with_raw_commands` skips the registry.
 
 ## Subscriptions
+
+> [!NOTE]
+> this will be moved in the future see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md)
 
 Is a feature with parent command and `set`, `clear` and `status` as sub with handlers.
 

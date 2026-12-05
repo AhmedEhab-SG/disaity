@@ -5,8 +5,8 @@ A handler reacts to Discord events: a member joining, a message, someone leaving
 ```rust
 #[async_trait]
 pub trait Handler: Send + Sync + 'static {
-    async fn setup(&self, cx: &HandlerCx<'_>) -> Result<(), Error> { Ok(()) }
-    async fn event(&self, cx: &HandlerCx<'_>, event: &FullEvent) -> Result<(), Error> { Ok(()) }
+    async fn setup(&self, ctx: &HandlerCtx<'_>) -> Result<(), Error> { Ok(()) }
+    async fn event(&self, ctx: &HandlerCtx<'_>, event: &FullEvent) -> Result<(), Error> { Ok(()) }
 }
 ```
 
@@ -21,10 +21,10 @@ Both are empty by default, so a handler only writes the one it needs.
 
 ## Handler Context
 
-| Field              | What it is                                                           |
-| ------------------ | -------------------------------------------------------------------- |
-| `cx.serenity`      | serenity's `Context`, with the HTTP client and the cache             |
-| `cx.shard_manager` | the shard manager, for things like setting the status on every shard |
-| `cx.data`          | the bot's [Data](data.md)                                            |
+| Field               | What it is                                                           |
+| ------------------- | -------------------------------------------------------------------- |
+| `ctx.serenity`      | serenity's `Context`, with the HTTP client and the cache             |
+| `ctx.shard_manager` | the shard manager, for things like setting the status on every shard |
+| `ctx.data`          | the bot's [Data](./data.md)                                          |
 
-`cx` only lives for the call. Clone what you need out of it before you spawn a task.
+`ctx` only lives for the call. Clone what you need out of it before you spawn a task.
