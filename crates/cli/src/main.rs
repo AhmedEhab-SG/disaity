@@ -12,7 +12,6 @@ use disaity_cli::Interface;
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     if !Interface::parse().run().await? {
-        // no command: the help is the answer, not a log line
         Interface::command().print_help()?;
     }
 

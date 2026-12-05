@@ -89,9 +89,8 @@ impl Client {
 
     pub async fn run(self) -> Result<(), Error> {
         // reqwest 0.12 turns on rustls' ring and genai's reqwest 0.13 turns on aws-lc-rs.
-        // with both, rustls can't pick one and songbird's voice socket panics, so pick ring
         // TODO: remove with the rustls dep after the serenity next release
-        rustls::crypto::ring::default_provider()
+        rustls::crypto::aws_lc_rs::default_provider()
             .install_default()
             .ok();
 
