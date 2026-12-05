@@ -18,7 +18,7 @@
 [![Status](https://img.shields.io/badge/status-experimental-7c1f1f?logo=labex&logoColor=white)](<>)
 [![crates.io](https://img.shields.io/crates/v/disaity?style=flat-square&color=D4AF37&logo=rust)](https://crates.io/crates/disaity)
 [![docs.rs](https://img.shields.io/docsrs/disaity?style=flat-square&logo=docsdotrs)](https://docs.rs/disaity)
-[![Guide](https://img.shields.io/badge/guide-mdBook-blue?style=flat-square&logo=mdbook)](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/SUMMARY.md)
+[![Guide](https://img.shields.io/badge/guide-mdBook-blue?style=flat-square&logo=mdbook)](https://ahmedehab-sg.github.io/disaity/)
 [![Rust Version](https://img.shields.io/badge/rust-latest-orange?logo=rust&logoColor=orange)](https://www.rust-lang.org)
 
 </div>
@@ -30,7 +30,7 @@
 
 ## Documentation
 
-Look at [Guide](https://github.com/AhmedEhab-SG/disaity/blob/main/guide/src/SUMMARY.md). It goes throw all the framework features.
+Look at [Guide](https://ahmedehab-sg.github.io/disaity/). It goes throw all the framework features.
 
 To understand the code structure, read [Architecture](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).
 

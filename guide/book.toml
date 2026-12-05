@@ -4,6 +4,7 @@ authors = ["AhmedEhab-SG"]
 language = "en"
 
 [output.html]
+site-url = "/disaity/"
 git-repository-url = "https://github.com/AhmedEhab-SG/disaity"
 edit-url-template = "https://github.com/AhmedEhab-SG/disaity/edit/main/guide/{path}"
 

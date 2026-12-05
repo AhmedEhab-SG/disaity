@@ -3,7 +3,7 @@
 This is a dump file where every feature is dumped which wanted to implement or
 comes to my mind. List has no particular order.
 
-1. [ ] Publish on crates.io
+1. [ ] Publish on crates.io **(when poise and serenity next releases)**
    - [ ] write `///` docs for the public API.
 2. [ ] Invite link built from the bot's permissions
    - [ ] add `Info.permissions` on top.
