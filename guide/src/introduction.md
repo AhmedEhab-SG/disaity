@@ -2,7 +2,8 @@
 
 Disaity is a batteries-included Rust framework for Discord bots, on top of
 [serenity](https://github.com/serenity-rs/serenity) and
-[poise](https://github.com/serenity-rs/poise), with built-in commands.
+[poise](https://github.com/serenity-rs/poise), with built-in commands and
+persona.
 
 For example, a bot with the built-in music commands:
 

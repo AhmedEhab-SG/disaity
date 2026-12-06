@@ -7,7 +7,7 @@
     A batteries-included Rust framework for Discord bots, on top of
     <a href="https://github.com/serenity-rs/serenity" target="_blank">serenity</a> and
     <a href="https://github.com/serenity-rs/poise" target="_blank">poise</a>,
-    with built-in commands.
+    with built-in commands and persona.
 </p>
 
 </div>
