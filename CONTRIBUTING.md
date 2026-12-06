@@ -4,7 +4,7 @@ Thanks for wanting to help.
 
 ## About Me
 
-I made this project to build Discord bots in Rust, just because I love this language. Most of the time i would be on discord so why not learn it while doing something i could use, and how to build a structured, scalable open source project. I'm in no hurry with it: I take my time, keep learning new patterns, and try them out here.
+I made this project to build Discord bots in Rust, just because I love this language. Most of the time i would be on discord so why not learn it while doing something i could use, and how to build a structured, scalable open source project as much I understand. I'm in no hurry with it: I take my time, keep learning new patterns, and try them out here.
 
 Its started as a small bot but i wanted to share it's built-in feature with others, Its small project, So keep it small and clear please.
 
