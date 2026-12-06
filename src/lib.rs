@@ -1,5 +1,5 @@
 //! Disaity — a batteries-included Rust framework for Discord bots, on top of
-//! [`serenity`] and [`poise`], with built-in commands.
+//! [`serenity`] and [`poise`], with built-in commands and persona.
 //!
 //! ```no_run
 //! use disaity::prelude::*;
