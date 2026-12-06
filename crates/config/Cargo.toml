@@ -5,6 +5,7 @@ edition = { workspace = true }
 version = { workspace = true }
 repository = { workspace = true }
 license = { workspace = true }
+rust-version = { workspace = true }
 
 [dependencies]
 serde = { workspace = true }
