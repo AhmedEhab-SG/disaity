@@ -4,8 +4,8 @@
 //! cargo run --example multi_persona
 //! ```
 //!
-//! Needs `CLIENT_TOKEN` and `CLIENT_TOKEN_ALT` in your `.env`. Set `LOG_LEVEL`
-//! `with_tracing()`, is need to show logs.
+//! Needs `CLIENT_TOKEN` and `CLIENT_TOKEN_ALT` in your `.env`.
+//! Set `LOG_LEVEL` with .`with_tracing()` to show logs.
 //! `cargo run --example multi_persona -- -bi` # to install all bins
 
 use disaity::{FreeGamesSubscription, StatusHandler, WelcomeHandler, prelude::*, tokio};

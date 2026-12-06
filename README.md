@@ -1,5 +1,5 @@
 <div align=center>
-    <img src="./assets/logo.png" width="200" alt="disaity logo" />
+    <img src="./.github/assets/logo.png" width="200" alt="disaity logo" />
 
 <h3>Disaity</h3>
 

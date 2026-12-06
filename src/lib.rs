@@ -9,7 +9,7 @@
 //!     .with_config(
 //!         ConfigBuilder::new()
 //!             .with_info(Info::new().with_prefix("!"))
-//!             .with_persona(Persona::new(Preset::Emilia))
+//!             .with_persona(Persona::new(Preset::default()))
 //!             .build(),
 //!     )
 //!     .build()
