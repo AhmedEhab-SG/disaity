@@ -14,7 +14,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-You can chain by `with_subscriptions(Subscriptions::new().with(...))` or `with_subscription(...)`.
+You can chain by `with_subscriptions(Subscriptions::new().with(...))` or
+`with_subscription(...)`.
 
 ## How they work
 
@@ -26,7 +27,8 @@ Every subscription is a command with the same three subcommands under it:
 | `<name> clear`  | stops it for this server                       |
 | `<name> status` | shows what this server signed up with          |
 
-Each of these remembers which servers signed up, so it needs a database. Set [`DB_PATH`](../environment.md).
+Each of these remembers which servers signed up, so it needs a database. Set
+[`DB_PATH`](../environment.md).
 
 | Subscription            | Command      | What it posts       |
 | ----------------------- | ------------ | ------------------- |

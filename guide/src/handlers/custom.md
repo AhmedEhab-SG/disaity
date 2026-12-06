@@ -28,7 +28,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-Discord sends [`Serenity's FullEvent`](https://docs.rs/serenity/latest/serenity/client/enum.FullEvent.html).
+Discord sends
+[`Serenity's FullEvent`](https://docs.rs/serenity/latest/serenity/client/enum.FullEvent.html).
 
 ## Background work
 

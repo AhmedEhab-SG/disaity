@@ -1,6 +1,8 @@
 # Environment
 
-Setting added in `.env` file or on the shell. Take a look at [`.env.example`](https://github.com/AhmedEhab-SG/disaity/blob/main/.env.example) to copy from.
+Setting added in `.env` file or on the shell. Take a look at
+[`.env.example`](https://github.com/AhmedEhab-SG/disaity/blob/main/.env.example)
+to copy from.
 
 ## Keys
 
@@ -15,7 +17,8 @@ Setting added in `.env` file or on the shell. Take a look at [`.env.example`](ht
 | `DISAITY_FFMPEG` | optional                                                     | the path to your own ffmpeg, used instead of searching                                                                                                   |
 | `DISAITY_YTDLP`  | optional                                                     | the path to your own yt-dlp, used instead of searching                                                                                                   |
 
-Some key can be required when commands needs them like with `AI_URL` and [`chat`](./commands/chat.md) cattegory.
+Some key can be required when commands needs them like with `AI_URL` and
+[`chat`](./commands/chat.md) cattegory.
 
 ```text
 an AI feature is registered but AI_URL is not set
@@ -34,7 +37,10 @@ let env = Env::new()
     .with_db_path("DB_PATH_ALT");
 ```
 
-Then pass the result to `ConfigBuilder::with_env`, see [Data and Config](./core/data.md).
+Then pass the result to `ConfigBuilder::with_env`, see
+[Data and Config](./core/data.md).
 
 > [!TIP]
-> Bots can share one `DB_PATH`, you dont need to set `.with_db_path("DB_PATH")` as long as their personas have different names.
+>
+> Bots can share one `DB_PATH`, you dont need to set `.with_db_path("DB_PATH")`
+> as long as their personas have different names.

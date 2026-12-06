@@ -1,6 +1,7 @@
 # Command Meta
 
-`CommandMeta` is the way to pass into disaity to a features or configuration for a command on `custom_data` [poise](https://docs.rs/poise) argument.
+`CommandMeta` is the way to pass into disaity to a features or configuration for
+a command on `custom_data` [poise](https://docs.rs/poise) argument.
 
 ```rust
 use disaity::prelude::*;
@@ -21,7 +22,8 @@ async fn tldr(ctx: Context<'_>, #[rest] text: String) -> Result<(), Error> {
 }
 ```
 
-Built-in commands get theirs from the [command registry](../config/registry.md). Custom commands needs to be set.
+Built-in commands get theirs from the [command registry](../config/registry.md).
+Custom commands needs to be set.
 
 ## What it holds
 

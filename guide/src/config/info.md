@@ -1,6 +1,7 @@
 # Bot Info
 
-`Info` holds what's about the bot rather than its character: its prefix, its owner, and the signature in the `help` menu.
+`Info` holds what's about the bot rather than its character: its prefix, its
+owner, and the signature in the `help` menu.
 
 ```rust
 use disaity::prelude::*;
@@ -54,8 +55,11 @@ Like personas, anything you leave out keeps its default.
 
 The owner gets a few things nobody else does:
 
-- Some commands passes the [Check](../commands/custom.md#checks) auth for DMs, for the owner only.
-- When the owner calls `play` or `join`, the bot doesn't deafen itself. Set `deafen = true` if you want it deafened for you too.
+- Some commands passes the [Check](../commands/custom.md#checks) auth for DMs,
+  for the owner only.
+- When the owner calls `play` or `join`, the bot doesn't deafen itself. Set
+  `deafen = true` if you want it deafened for you too.
 - The `help` footer shows the signature with the owner's name and `icon_url`.
 
-`id` is your Discord user ID. Turn on Developer Mode in Discord's settings, then right-click your name and copy it.
+`id` is your Discord user ID. Turn on Developer Mode in Discord's settings, then
+right-click your name and copy it.

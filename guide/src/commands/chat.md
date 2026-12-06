@@ -14,7 +14,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-Some commands like `assist` runs other commands, so it will be useful with others like using `Category::Manage`.
+Some commands like `assist` runs other commands, so it will be useful with
+others like using `Category::Manage`.
 
 ## What it needs
 

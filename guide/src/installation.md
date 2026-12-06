@@ -1,6 +1,7 @@
 # Installation
 
-You need a Rust toolchain, a C compiler and CMake. Some of disaity's dependencies build C code, so the compiler and CMake have to be there.
+You need a Rust toolchain, a C compiler and CMake. Some of disaity's
+dependencies build C code, so the compiler and CMake have to be there.
 
 ## Linux
 
@@ -56,7 +57,8 @@ winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
 
 ## For music
 
-Install [Node.js](https://nodejs.org). yt-dlp needs it for YouTube. external binaries can be downloaded throw [CLI](./cli/binaries.md).
+Install [Node.js](https://nodejs.org). yt-dlp needs it for YouTube. external
+binaries can be downloaded throw [CLI](./cli/binaries.md).
 
 ## Creating a project
 
@@ -68,6 +70,7 @@ cd my-bot
 cargo add disaity --git https://github.com/AhmedEhab-SG/disaity
 ```
 
-Disaity re-exports tokio, serenity, poise, songbird and other libs, you can imports them as `disaity::tokio`, `disaity::serenity` etc.
+Disaity re-exports tokio, serenity, poise, songbird and other libs, you can
+imports them as `disaity::tokio`, `disaity::serenity` etc.
 
 Next, [Your First Bot](./first-bot.md).

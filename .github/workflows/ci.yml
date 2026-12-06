@@ -34,6 +34,15 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
 
+  # Markdown follows .prettierrc
+  markdown:
+    name: Markdown format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prettier
+        run: npx --yes prettier@3 --check "**/*.md"
+
   # Testing `cargo add disaity`
   minimal-consumer:
     name: Consumer build

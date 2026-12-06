@@ -23,7 +23,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-- `crate = "disaity::tokio"` tokio is re-exported pass crate (this will change see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md)).
+- `crate = "disaity::tokio"` tokio is re-exported pass crate (this will change
+  see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md)).
 - `Client::new()` starts with prefix `!` and default persona.
 - `with_command(CommandId::Ping)` adds one built-in command.
 - `run()` connects, and keeps the bot running until the program stops.
@@ -32,11 +33,13 @@ async fn main() -> Result<(), Error> {
 cargo run
 ```
 
-Once the bot is online, type `!ping` or `/ping` in your server and it answers `Pong!`.
+Once the bot is online, type `!ping` or `/ping` in your server and it answers
+`Pong!`.
 
 ## 3. Make it play music
 
-Swap the one command for every music command, plus `help`, `join`, `leave` and `ping`:
+Swap the one command for every music command, plus `help`, `join`, `leave` and
+`ping`:
 
 ```rust
 use disaity::{prelude::*, tokio};
@@ -50,7 +53,9 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-`play` needs external binaries. CLI can download them, You can also manual install on system `PATH` or somewhere else and points them with `DISAITY_HOME` then `cargo run`, see [Binaries](./cli/binaries.md#Downloading).
+`play` needs external binaries. CLI can download them, You can also manual
+install on system `PATH` or somewhere else and points them with `DISAITY_HOME`
+then `cargo run`, see [Binaries](./cli/binaries.md#Downloading).
 
 For CLI Download, then run the bot:
 
@@ -59,7 +64,8 @@ cargo run -- -bi
 cargo run
 ```
 
-`-bi` is alias for `bin install`, and `--` passes it through cargo to your bot. Add `/bin` to `.gitignore`.
+`-bi` is alias for `bin install`, and `--` passes it through cargo to your bot.
+Add `/bin` to `.gitignore`.
 
 yt-dlp also needs [Node.js](https://nodejs.org) for YouTube.
 

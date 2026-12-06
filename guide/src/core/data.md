@@ -1,6 +1,7 @@
 # Data and Config
 
-`Data` are passed every command and handler. It holds the config, an HTTP client, the AI and database when needed and states.
+`Data` are passed every command and handler. It holds the config, an HTTP
+client, the AI and database when needed and states.
 
 | Field    | What it is                                             |
 | -------- | ------------------------------------------------------ |
@@ -23,7 +24,8 @@ Data defaults to persona, `!` prefix, built-in command registry, and env keys.
 
 ## Changing the config
 
-`ConfigBuilder` takes the parts you want to change. Whatever you leave out keeps its default.
+`ConfigBuilder` takes the parts you want to change. Whatever you leave out keeps
+its default.
 
 ```rust
 use disaity::{prelude::*, tokio};
@@ -55,7 +57,8 @@ async fn main() -> Result<(), Error> {
 | `with_env`               | [Environment](../environment.md)          |
 | `with_commands_registry` | [Command Registry](../config/registry.md) |
 
-`DataBuilder::with_http` swaps in your own HTTP client, if you want different timeouts or a proxy.
+`DataBuilder::with_http` swaps in your own HTTP client, if you want different
+timeouts or a proxy.
 
 ## Your shared state
 
@@ -96,4 +99,5 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-Multiple `with_state` gets overwrite. (will change in the future, see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md))
+Multiple `with_state` gets overwrite. (will change in the future, see
+[roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md))

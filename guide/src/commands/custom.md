@@ -1,6 +1,8 @@
 # Custom Commands
 
-Build commands using [poise](https://docs.rs/poise) command macros. poise is re-exported, so points at it with `crate = "disaity::poise"`. (this will change see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md))
+Build commands using [poise](https://docs.rs/poise) command macros. poise is
+re-exported, so points at it with `crate = "disaity::poise"`. (this will change
+see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md))
 
 ```rust
 use disaity::{prelude::*, tokio};
@@ -22,15 +24,20 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-- `Context` and `Error` are wrapper around poise, so the command can reach the bot's [Data](../core/data.md).
+- `Context` and `Error` are wrapper around poise, so the command can reach the
+  bot's [Data](../core/data.md).
 - Reply with `say!`, `reply!` and `send!`, see [Replying](../core/replies.md).
-- Give them a `category = "..."` in the macro to group them, or they default under "other".
+- Give them a `category = "..."` in the macro to group them, or they default
+  under "other".
 
-The [with_cmds example](https://github.com/AhmedEhab-SG/disaity/blob/main/examples/with_cmds.rs) has a command with subcommands.
+The
+[with_cmds example](https://github.com/AhmedEhab-SG/disaity/blob/main/examples/with_cmds.rs)
+has a command with subcommands.
 
 ## Checks
 
-The checks the built-in commands use are yours too. They go in poise's `check`, and a failed one tells the user why:
+The checks the built-in commands use are yours too. They go in poise's `check`,
+and a failed one tells the user why:
 
 ```rust
 use disaity::{Check, prelude::*};
@@ -60,7 +67,9 @@ async fn vibe(ctx: Context<'_>) -> Result<(), Error> {
 
 ## Guards
 
-Guards are safety checks before taking an action on someone. They need the member or role your command got, so you call them at the top of the body instead of putting them in `#[command]`:
+Guards are safety checks before taking an action on someone. They need the
+member or role your command got, so you call them at the top of the body instead
+of putting them in `#[command]`:
 
 ```rust
 use disaity::{Guard, prelude::*, serenity::all::Member};
@@ -81,7 +90,8 @@ async fn hush(ctx: Context<'_>, member: Member) -> Result<(), Error> {
 
 ## What a command needs
 
-If your command needs AI, a database or a binary, mark it with a [`CommandMeta`](../core/meta.md) in the macro's `custom_data`:
+If your command needs AI, a database or a binary, mark it with a
+[`CommandMeta`](../core/meta.md) in the macro's `custom_data`:
 
 ```rust
 use disaity::{prelude::*, tokio};
@@ -105,7 +115,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-To see what each need sets up and which key it wants, [see Needs](../core/meta.md#needs). Here's the database one:
+To see what each need sets up and which key it wants,
+[see Needs](../core/meta.md#needs). Here's the database one:
 
 ```rust
 use disaity::{prelude::*, sqlx};
@@ -132,11 +143,13 @@ async fn notes(ctx: Context<'_>) -> Result<(), Error> {
 }
 ```
 
-Create your tables once, in a [handler's](../handlers/custom.md#background-work) `setup`, not in every command.
+Create your tables once, in a [handler's](../handlers/custom.md#background-work)
+`setup`, not in every command.
 
 ## AI run commands
 
-[AI](chat.md) only runs commands when meta is added, see [AiAccess](../core/meta.md#aiaccess):
+[AI](chat.md) only runs commands when meta is added, see
+[AiAccess](../core/meta.md#aiaccess):
 
 ```rust
 /// says hello back
@@ -152,4 +165,5 @@ async fn hello(ctx: Context<'_>) -> Result<(), Error> {
 }
 ```
 
-The model sees the command's name, doc comment, and its parameters with their `#[description]`.
+The model sees the command's name, doc comment, and its parameters with their
+`#[description]`.

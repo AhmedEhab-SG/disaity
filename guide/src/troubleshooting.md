@@ -13,4 +13,5 @@
 
 ## No logs
 
-Call `with_tracing()` on the client and set `LOG_LEVEL=debug`. Without it the bot prints nothing.
+Call `with_tracing()` on the client and set `LOG_LEVEL=debug`. Without it the
+bot prints nothing.

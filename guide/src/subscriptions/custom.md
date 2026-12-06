@@ -1,6 +1,7 @@
 # Custom Subscription
 
-A struct of persistent handlers with subcommands to run a events that implements [`SubscriptionModule`](../core/features.md#subscriptions).
+A struct of persistent handlers with subcommands to run a events that implements
+[`SubscriptionModule`](../core/features.md#subscriptions).
 
 ```rust
 use std::sync::Arc;
@@ -68,14 +69,18 @@ async fn main() -> Result<(), Error> {
 
 Commands will be `/news set`, `/news clear` and `/news status`.
 
-- `set`, `clear` and `status` are normal poise commands, so write them like [custom commands](../commands/custom.md).
-- The handler does the work, usually in `setup`. See [background work](../handlers/custom.md#background-work).
+- `set`, `clear` and `status` are normal poise commands, so write them like
+  [custom commands](../commands/custom.md).
+- The handler does the work, usually in `setup`. See
+  [background work](../handlers/custom.md#background-work).
 
 ## What it needs
 
-It's persistent, so by default it needs database `ctx.data().db`. see [`DB_PATH`](../environment.md) to setup it.
+It's persistent, so by default it needs database `ctx.data().db`. see
+[`DB_PATH`](../environment.md) to setup it.
 
-You can override `needs` if needs other utils like `ai` or `bin` as a [command's needs](../core/meta.md#needs):
+You can override `needs` if needs other utils like `ai` or `bin` as a
+[command's needs](../core/meta.md#needs):
 
 ```rust
 fn needs(&self) -> Needs {

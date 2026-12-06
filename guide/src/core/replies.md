@@ -24,7 +24,8 @@ async fn roll(ctx: Context<'_>) -> Result<(), Error> {
 
 `say!` also takes a few options:
 
-- `say!(ctx, text, color = 0xff0000)` picks the embed color. `reply!` takes it too.
+- `say!(ctx, text, color = 0xff0000)` picks the embed color. `reply!` takes it
+  too.
 - `say!(ctx, text, application_only)` only answers slash commands.
 - `say!(ctx, text, prefix_only)` only answers prefix commands.
 
@@ -32,7 +33,9 @@ All three use `?` inside, so the function has to return `Result<_, Error>`.
 
 ## Why macros
 
-Some [AI](../core/ai.md) commands could runs the registerd commands, the macros don't post. They record the text, and the called command hands it to the model as what the tool command said. Then it answers at the end.
+Some [AI](../core/ai.md) commands could runs the registerd commands, the macros
+don't post. They record the text, and the called command hands it to the model
+as what the tool command said. Then it answers at the end.
 
 ## Errors
 
@@ -42,9 +45,12 @@ Return an error and the user sees its text:
 let guild_id = ctx.guild_id().ok_or("This only works in servers.")?;
 ```
 
-Failed checks, missing permissions and bad arguments get a short message too. In slash commands these embeds use the persona's `error` color, and on a prefix command the bot also reacts with ❌.
+Failed checks, missing permissions and bad arguments get a short message too. In
+slash commands these embeds use the persona's `error` color, and on a prefix
+command the bot also reacts with ❌.
 
-If a command panics, the user doesn't see the panic. They get a line from the persona's `guild.on_error` instead, see [Personas](../config/personas.md#keys).
+If a command panics, the user doesn't see the panic. They get a line from the
+persona's `guild.on_error` instead, see [Personas](../config/personas.md#keys).
 
 ## Reactions
 
@@ -57,4 +63,5 @@ If a command panics, the user doesn't see the panic. They get a line from the pe
 | `on_error_react(None::<&[char]>)`              | clears the bot's reactions and adds ❌ |
 | `start_loading_react()`, `end_loading_react()` | 🔃 while working, then ✅              |
 
-`ctx.utils()` comes from `ContextExt`, and the reaction methods from `ReactionUtils`.
+`ctx.utils()` comes from `ContextExt`, and the reaction methods from
+`ReactionUtils`.

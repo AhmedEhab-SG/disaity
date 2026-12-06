@@ -26,17 +26,20 @@
 <br/>
 
 > [!NOTE]
+>
 > Disaity is experimental. It works, but the API will still change.
 
 ## Documentation
 
-Look at [Guide](https://ahmedehab-sg.github.io/disaity/). It goes throw all the framework features.
+Look at [Guide](https://ahmedehab-sg.github.io/disaity/). It goes throw all the
+framework features.
 
 To understand the code structure, read [Architecture](./ARCHITECTURE.md).
 
 ## Quick startup
 
-You need Rust, a C compiler and CMake see [Installation](https://ahmedehab-sg.github.io/disaity/installation).
+You need Rust, a C compiler and CMake see
+[Installation](https://ahmedehab-sg.github.io/disaity/installation).
 
 Add it from git (until it releases on crate.io):
 
@@ -62,7 +65,9 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-`cargo run`, then type `!ping` in your server. [Your First Bot](https://ahmedehab-sg.github.io/disaity/first-bot) takes it from there to a music bot.
+`cargo run`, then type `!ping` in your server.
+[Your First Bot](https://ahmedehab-sg.github.io/disaity/first-bot) takes it from
+there to a music bot.
 
 ## Examples
 
@@ -76,19 +81,24 @@ cargo run --example basic
 
 For more see [examples](./examples)
 
-Some examples like `default` play music, so it needs some bins you can run `-- -bi` to download them. See [Binaries](https://ahmedehab-sg.github.io/disaity/cli/binaries).
+Some examples like `default` play music, so it needs some bins you can run
+`-- -bi` to download them. See
+[Binaries](https://ahmedehab-sg.github.io/disaity/cli/binaries).
 
 ## Built-in
 
 **Music.** Can play YouTube and SoundCloud playlists by plain text or links.
 
-**Personas.** The bot's behaves with specific character can be configured or created.
+**Personas.** The bot's behaves with specific character can be configured or
+created.
 
-**Chat.** Register an AI to talk to your chosen character and take actions or manage on servers built-in commands or your created.
+**Chat.** Register an AI to talk to your chosen character and take actions or
+manage on servers built-in commands or your created.
 
 **Server management.** Commands to manage server and it's members.
 
-**Subscriptions.** A group of persistent handlers with subcommands to run events.
+**Subscriptions.** A group of persistent handlers with subcommands to run
+events.
 
 ## Features and Imporvments
 

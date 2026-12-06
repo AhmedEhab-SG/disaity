@@ -1,6 +1,7 @@
 # AI
 
-Some commands talk to a model through [genai](https://github.com/jeremychone/rust-genai):
+Some commands talk to a model through
+[genai](https://github.com/jeremychone/rust-genai):
 
 ```text
 provider://[key@]host[:port][/base]/model[?fallback=..&thinking=..&tls=..]
@@ -37,11 +38,15 @@ AI_URL=openai://YOUR_KEY@api.groq.com/openai/v1/llama-3.3-70b
 
 ## When it connects
 
-Only when a registered command needs AI. [Chat category](../commands/chat.md) needs it. If one of them is registered and `AI_URL` is missing or wrong, `run()` stops before connecting to Discord.
+Only when a registered command needs AI. [Chat category](../commands/chat.md)
+needs it. If one of them is registered and `AI_URL` is missing or wrong, `run()`
+stops before connecting to Discord.
 
 ## Using it in your own command
 
-`ctx.data().ai` is the connection. It's `None` unless some command needs AI, so mark yours with `needs.ai` in its `custom_data`, see [Command Meta](meta.md#needs).
+`ctx.data().ai` is the connection. It's `None` unless some command needs AI, so
+mark yours with `needs.ai` in its `custom_data`, see
+[Command Meta](meta.md#needs).
 
 ```rust
 use disaity::{

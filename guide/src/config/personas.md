@@ -1,6 +1,7 @@
 # Personas
 
-A persona is who the bot is: its name, how it talks to the AI, the lines it says on events, its embed colors and its status.
+A persona is who the bot is: its name, how it talks to the AI, the lines it says
+on events, its embed colors and its status.
 
 Choose any build-in persona.
 
@@ -10,9 +11,12 @@ use disaity::prelude::*;
 let persona = Persona::new(Preset::Bot);
 ```
 
-Check on [persona](https://github.com/AhmedEhab-SG/disaity/tree/main/crates/config/default/personas) to pick from.
+Check on
+[persona](https://github.com/AhmedEhab-SG/disaity/tree/main/crates/config/default/personas)
+to pick from.
 
-Pass it with `ConfigBuilder::with_persona`, see [Data and Config](../core/data.md).
+Pass it with `ConfigBuilder::with_persona`, see
+[Data and Config](../core/data.md).
 
 ## Custom persona
 
@@ -45,9 +49,13 @@ use disaity::prelude::*;
 let persona = Persona::new(Preset::Bot).from_file_over(Path::new("rin.toml"))?;
 ```
 
-Every key you leave out keeps the preset's value. What list you add replaces the whole list.
+Every key you leave out keeps the preset's value. What list you add replaces the
+whole list.
 
-`Persona::from_file(path)` reads a complete persona instead, with no preset under it. So every key has to be there. Take a look [`personas/`](https://github.com/AhmedEhab-SG/disaity/tree/main/crates/config/default/personas) pick one and copy the keys.
+`Persona::from_file(path)` reads a complete persona instead, with no preset
+under it. So every key has to be there. Take a look
+[`personas/`](https://github.com/AhmedEhab-SG/disaity/tree/main/crates/config/default/personas)
+pick one and copy the keys.
 
 ## Keys
 
@@ -73,6 +81,7 @@ Every key you leave out keeps the preset's value. What list you add replaces the
 | `interactions.colors.error`                | something that failed                                             |
 | `interactions.status`                      | the statuses the bot rotates through on its profile               |
 
-The built-in commands and handlers pick their lines and colors from these, so changing the persona changes how all of them talk.
+The built-in commands and handlers pick their lines and colors from these, so
+changing the persona changes how all of them talk.
 
 Every event key is a list, and each time the bot picks one line at random.

@@ -1,6 +1,7 @@
 # Features
 
-A feature is a bundle of commands and handlers. It's the main treat `Command`, `Handler` and `AsSubscription` inherits.
+A feature is a bundle of commands and handlers. It's the main treat `Command`,
+`Handler` and `AsSubscription` inherits.
 
 ```rust
 pub trait Feature: Send + Sync + 'static {
@@ -34,7 +35,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-Use gate when several bots share code, or for turning something off from the config.
+Use gate when several bots share code, or for turning something off from the
+config.
 
 ## Commands from features
 
@@ -45,9 +47,12 @@ Use gate when several bots share code, or for turning something off from the con
 ## Subscriptions
 
 > [!NOTE]
-> this will be moved in the future see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md)
+>
+> this will be moved in the future see
+> [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md)
 
-Is a feature with parent command and `set`, `clear` and `status` as sub with handlers.
+Is a feature with parent command and `set`, `clear` and `status` as sub with
+handlers.
 
 ```rust
 pub trait SubscriptionModule: Send + Sync + 'static {
@@ -61,8 +66,12 @@ pub trait SubscriptionModule: Send + Sync + 'static {
 }
 ```
 
-- builds the parent command, name it with `name()`, and create [subcommands](../commands/custom.md).
-- adds `needs()` to the parent's [meta](meta.md#needs), a database unless you change it
-- create handlers [handlers](../handlers/custom.md) and pass it then control them.
+- builds the parent command, name it with `name()`, and create
+  [subcommands](../commands/custom.md).
+- adds `needs()` to the parent's [meta](meta.md#needs), a database unless you
+  change it
+- create handlers [handlers](../handlers/custom.md) and pass it then control
+  them.
 
-To write one, see [Custom Subscription](../subscriptions/custom.md). You can use aslo [Built-in Subscriptions](../subscriptions/built-in.md).
+To write one, see [Custom Subscription](../subscriptions/custom.md). You can use
+aslo [Built-in Subscriptions](../subscriptions/built-in.md).

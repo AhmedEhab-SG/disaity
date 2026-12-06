@@ -35,8 +35,10 @@ async fn main() -> Result<(), Error> {
 
 1. Initialize the [CLI](../cli/commands.md).
 2. Collects the all commands and handlers.
-3. Sets up only what those commands need: bins, AI, and database. If a key or a program is missing, it stops.
-4. Connects to Discord. Once the bot is ready, it registers the slash commands and runs every handler's setup.
+3. Sets up only what those commands need: bins, AI, and database. If a key or a
+   program is missing, it stops.
+4. Connects to Discord. Once the bot is ready, it registers the slash commands
+   and runs every handler's setup.
 
 After that, `run()` only returns on failer.
 
@@ -58,7 +60,9 @@ fn default_intents() -> GatewayIntents {
 ```
 
 > [!IMPORTANT]
-> That covers every built-in command and handler. overrite them may make things not working properly.
+>
+> That covers every built-in command and handler. overrite them may make things
+> not working properly.
 
 ```rust
 use disaity::{prelude::*, serenity::all::GatewayIntents};

@@ -20,7 +20,8 @@ async fn main() -> Result<(), Error> {
 
 `Commands::all()` is every category.
 
-Every command is both a slash command and a prefix command, under any of its keys. `/play`, `!play` and `!p` are the same thing.
+Every command is both a slash command and a prefix command, under any of its
+keys. `/play`, `!play` and `!p` are the same thing.
 
 The id of each command is enum, like `CommandId::MoveMember`.
 
@@ -61,7 +62,10 @@ Both need [`AI_URL`](../core/ai.md), see [Chat and Assist](chat.md).
 | `role add <member> <role>`       | `role`, `rl` then `add`, `a`     | gives them the role                          | Manage Roles |
 | `role remove <member> <role>`    | `role`, `rl` then `remove`, `rm` | takes the role away                          | Manage Roles |
 
-Both you and the bot need the permission. Discord's own rules are checked first: nobody can act on themselves, the bot or the server owner, or on anyone whose top role is at or above theirs or the bot's. A role has to sit below both your top role and the bot's.
+Both you and the bot need the permission. Discord's own rules are checked first:
+nobody can act on themselves, the bot or the server owner, or on anyone whose
+top role is at or above theirs or the bot's. A role has to sit below both your
+top role and the bot's.
 
 ## Other
 
@@ -74,4 +78,5 @@ Both you and the bot need the permission. Discord's own rules are checked first:
 
 ## Subscription
 
-A group of comands and handlers, its not part of `Commands`. See [Subscriptions](../subscriptions/built-in.md).
+A group of comands and handlers, its not part of `Commands`. See
+[Subscriptions](../subscriptions/built-in.md).

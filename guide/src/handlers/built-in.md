@@ -11,7 +11,8 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-You can chain by `with_handlers(Handlers::new().with(...))` or `with_handler(...)`.
+You can chain by `with_handlers(Handlers::new().with(...))` or
+`with_handler(...)`.
 
 ```rust
 use disaity::{prelude::*, tokio, StatusHandler};
