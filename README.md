@@ -16,10 +16,11 @@
 
 [![CI](https://github.com/AhmedEhab-SG/disaity/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedEhab-SG/disaity/actions/workflows/ci.yml)
 [![Status](https://img.shields.io/badge/status-experimental-7c1f1f?logo=labex&logoColor=white)](<>)
-[![crates.io](https://img.shields.io/crates/v/disaity?style=flat-square&color=D4AF37&logo=rust)](https://crates.io/crates/disaity)
-[![docs.rs](https://img.shields.io/docsrs/disaity?style=flat-square&logo=docsdotrs)](https://docs.rs/disaity)
 [![Guide](https://img.shields.io/badge/guide-mdBook-blue?style=flat-square&logo=mdbook)](https://ahmedehab-sg.github.io/disaity/)
 [![Rust Version](https://img.shields.io/badge/rust-1.94%2B-orange?logo=rust&logoColor=orange)](https://www.rust-lang.org)
+
+<!-- [![crates.io](https://img.shields.io/crates/v/disaity?style=flat-square&color=D4AF37&logo=rust)](https://crates.io/crates/disaity) -->
+<!-- [![docs.rs](https://img.shields.io/docsrs/disaity?style=flat-square&logo=docsdotrs)](https://docs.rs/disaity) -->
 
 </div>
 
