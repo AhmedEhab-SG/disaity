@@ -51,8 +51,7 @@ jobs:
         run: |
           cargo new --bin consumer
           cd consumer
-          cargo add --path ../disaity/crates/disaity
-          cargo add tokio -F tokio/macros,tokio/rt-multi-thread
-          cp ../disaity/crates/disaity/examples/basic.rs src/main.rs
+          cargo add --path ../disaity
+          cp ../disaity/examples/basic.rs src/main.rs
       - name: Build it
         run: cargo build --manifest-path consumer/Cargo.toml

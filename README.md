@@ -32,11 +32,11 @@
 
 Look at [Guide](https://ahmedehab-sg.github.io/disaity/). It goes throw all the framework features.
 
-To understand the code structure, read [Architecture](https://github.com/AhmedEhab-SG/disaity/blob/main/ARCHITECTURE.md).
+To understand the code structure, read [Architecture](./ARCHITECTURE.md).
 
 ## Quick startup
 
-You need Rust, a C compiler and CMake see [Installation](https://ahmedehab-sg.github.io/disaity/installation.html).
+You need Rust, a C compiler and CMake see [Installation](https://ahmedehab-sg.github.io/disaity/installation).
 
 Add it from git (until it releases on crate.io):
 
@@ -62,7 +62,7 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-`cargo run`, then type `!ping` in your server. [Your First Bot](https://ahmedehab-sg.github.io/disaity/first-bot.html) takes it from there to a music bot.
+`cargo run`, then type `!ping` in your server. [Your First Bot](https://ahmedehab-sg.github.io/disaity/first-bot) takes it from there to a music bot.
 
 ## Examples
 
@@ -74,9 +74,9 @@ cp .env.example .env        # then fill in CLIENT_TOKEN
 cargo run --example basic
 ```
 
-For more see [examples](https://github.com/AhmedEhab-SG/disaity/blob/main/crates/disaity/examples)
+For more see [examples](./examples)
 
-Some examples like `default` play music, so it needs some bins you can run `-- -bi` to download them. See [Binaries](https://ahmedehab-sg.github.io/disaity/cli/binaries.html).
+Some examples like `default` play music, so it needs some bins you can run `-- -bi` to download them. See [Binaries](https://ahmedehab-sg.github.io/disaity/cli/binaries).
 
 ## Built-in
 

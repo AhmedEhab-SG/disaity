@@ -10,7 +10,7 @@ use disaity::prelude::*;
 let persona = Persona::new(Preset::Bot);
 ```
 
-Check on [persona](https://github.com/AhmedEhab-SG/disaity/blob/main/crates/config/default/personas) to pick from.
+Check on [persona](https://github.com/AhmedEhab-SG/disaity/tree/main/crates/config/default/personas) to pick from.
 
 Pass it with `ConfigBuilder::with_persona`, see [Data and Config](../core/data.md).
 

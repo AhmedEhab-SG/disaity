@@ -1,6 +1,6 @@
 # Custom Commands
 
-Build commands using [poise](https://docs.rs/poise) command macros. poise is re-exported, so points at it with `crate = "disaity::poise"`. (this will change see [roadmap](https://github.com/AhmedEhab-SG/disaity/tree/main/ROADMAP.md))
+Build commands using [poise](https://docs.rs/poise) command macros. poise is re-exported, so points at it with `crate = "disaity::poise"`. (this will change see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md))
 
 ```rust
 use disaity::{prelude::*, tokio};
@@ -26,7 +26,7 @@ async fn main() -> Result<(), Error> {
 - Reply with `say!`, `reply!` and `send!`, see [Replying](../core/replies.md).
 - Give them a `category = "..."` in the macro to group them, or they default under "other".
 
-The [with_cmds example](https://github.com/AhmedEhab-SG/disaity/blob/main/crates/disaity/examples/with_cmds.rs) has a command with subcommands.
+The [with_cmds example](https://github.com/AhmedEhab-SG/disaity/blob/main/examples/with_cmds.rs) has a command with subcommands.
 
 ## Checks
 

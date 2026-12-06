@@ -23,7 +23,7 @@ async fn main() -> Result<(), Error> {
 }
 ```
 
-- `crate = "disaity::tokio"` tokio is re-exported pass crate (this will change see [roadmap](https://github.com/AhmedEhab-SG/disaity/tree/main/ROADMAP.md)).
+- `crate = "disaity::tokio"` tokio is re-exported pass crate (this will change see [roadmap](https://github.com/AhmedEhab-SG/disaity/blob/main/ROADMAP.md)).
 - `Client::new()` starts with prefix `!` and default persona.
 - `with_command(CommandId::Ping)` adds one built-in command.
 - `run()` connects, and keeps the bot running until the program stops.
