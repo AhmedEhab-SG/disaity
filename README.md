@@ -98,8 +98,8 @@ manage on servers built-in commands or your created.
 
 **Server management.** Commands to manage server and it's members.
 
-**Subscriptions.** A group of persistent handlers with subcommands to run
-events.
+**Subscriptions.** A group of persistent handlers with subcommands to run on
+background.
 
 ## Features and Imporvments
 
