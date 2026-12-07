@@ -88,18 +88,17 @@ Some examples like `default` play music, so it needs some bins you can run
 
 ## Built-in
 
-**Music.** Can play YouTube and SoundCloud playlists by plain text or links.
+**Music.** Play from any provider track or playlists from plain text or links.
 
-**Personas.** The bot's behaves with specific character can be configured or
-created.
+**Personas.** Configure or create a specific character for the bot to behave as.
 
-**Chat.** Register an AI to talk to your chosen character and take actions or
-manage on servers built-in commands or your created.
+**Chat.** Register an AI to talk as your chosen character, take actions, and
+manage servers using the built-in commands or yours.
 
-**Server management.** Commands to manage server and it's members.
+**Server management.** Commands to manage a server and its members.
 
-**Subscriptions.** A group of persistent handlers with subcommands to run on
-background.
+**Subscriptions.** A group of persistent handlers with subcommands that run in
+the background.
 
 ## Features and Imporvments
 

@@ -1,6 +1,6 @@
 # Built-in Subscriptions
 
-A group of persistent handlers with subcommands to run on background.
+A group of persistent handlers with subcommands that run in the background.
 
 ```rust
 use disaity::{prelude::*, tokio};
