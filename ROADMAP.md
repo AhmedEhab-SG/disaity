@@ -18,6 +18,7 @@ comes to my mind. List has no particular order.
          errors.
 7. [ ] Add unit tests for whole framework
 8. [ ] Make a `with_state` indecates it gets override
+9. [ ] Make public api for `sqlx` to handle to types of databases cloud or local
 
 ---
 
