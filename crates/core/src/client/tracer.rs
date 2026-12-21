@@ -21,8 +21,9 @@ const TARGETS: &[&str] = &[
     "disaity_subscriptions",
     "serenity",
     "poise",
-    "songbird",
 ];
+
+const SPANLESS: &[&str] = &["songbird"];
 
 static INIT: Once = Once::new();
 
@@ -54,8 +55,11 @@ impl Tracer {
                     let ours =
                         Targets::new().with_targets(TARGETS.iter().map(|target| (*target, level)));
 
+                    let spanless =
+                        Targets::new().with_targets(SPANLESS.iter().map(|target| (*target, level)));
+
                     tracing_subscriber::registry()
-                        .with(layer.with_filter(base.or(traced.and(ours))))
+                        .with(layer.with_filter(base.or(traced.and(ours)).or(spanless)))
                         .try_init()
                 }
             };
@@ -66,8 +70,8 @@ impl Tracer {
 
     fn level(level: LogLevel) -> LevelFilter {
         LevelFilter::from_str(level.as_ref())
-            .inspect_err(|e| tracing::error!(%e, "invalid log level, defaulting to `DEBUG`"))
-            .unwrap_or(LevelFilter::DEBUG)
+            .inspect_err(|e| tracing::error!(%e, "invalid log level, defaulting to `trace`"))
+            .unwrap_or(LevelFilter::TRACE)
     }
 }
 

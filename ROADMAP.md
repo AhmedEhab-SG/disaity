@@ -48,5 +48,7 @@ This is a list of clean ups or imporvments wanted to implements
 10. [ ] Adjust `DISAITY_HONE` variable to align with root directory.
 11. [ ] Find a way to clean up move subscription treat from `feature.rs` without
         breaking cyclic.
+12. [ ] Add a span for serenity's gateway logs: its shard tasks run outside
+        the client span, so they're hidden below `WARN`.
 
 ---

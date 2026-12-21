@@ -1,10 +1,11 @@
 mod playlist;
 mod resolver;
 mod spotify;
+mod ytdlp;
 
 use std::{sync::Arc, time::Duration};
 
-use songbird::{Call, tracks::Track};
+use songbird::Call;
 use tokio::sync::Mutex;
 
 use super::{super::errors::Error, Utils};
@@ -62,48 +63,17 @@ impl Utils<'_> {
         };
 
         let mut call_lock = call.lock().await;
+
         for (track, info) in batch.ready {
-            enqueue(&mut call_lock, track, &info);
+            TrackResolver::enqueue(&mut call_lock, track, &info);
         }
+
         drop(call_lock);
 
         if !batch.pending.is_empty() {
-            tokio::spawn(enqueue_in_background(resolver, batch.pending, call));
+            tokio::spawn(resolver.enqueue_rest(batch.pending, call));
         }
 
         Ok(queued)
-    }
-}
-
-/// Queues a track, preloading the next one 5s before this one ends.
-/// `Call::enqueue` would run yt-dlp again just to read the duration we already
-/// have, while holding the call lock.
-fn enqueue(call_lock: &mut Call, track: Track, info: &TrackMetadata) {
-    let preload = info
-        .duration
-        .map(|d| d.saturating_sub(Duration::from_secs(5)));
-    call_lock.enqueue_with_preload(track, preload);
-}
-
-/// Resolves the rest of a playlist one song at a time, queueing each as soon as
-/// it is ready.
-async fn enqueue_in_background(
-    resolver: TrackResolver,
-    queries: Vec<String>,
-    call: Arc<Mutex<Call>>,
-) {
-    for query in queries {
-        let Ok((track, info)) = resolver.resolve(query).await else {
-            continue;
-        };
-
-        let mut call_lock = call.lock().await;
-
-        // The bot left, or /stop or /clear emptied the queue: drop the rest.
-        if call_lock.current_channel().is_none() || call_lock.queue().is_empty() {
-            break;
-        }
-
-        enqueue(&mut call_lock, track, &info);
     }
 }

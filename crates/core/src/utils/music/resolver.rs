@@ -1,17 +1,15 @@
 use std::{sync::Arc, time::Duration};
 
 use reqwest::Client;
-use songbird::{
-    input::{Input, YoutubeDl},
-    tracks::Track,
-};
+use songbird::{Call, input::Input, tracks::Track};
 
 use disaity_cli::Binaries;
 use disaity_config::{Assets, Provider};
+use tokio::sync::Mutex;
 
 use crate::{context::Context, errors::Error};
 
-use super::{TrackMetadata, playlist::ListedMeta, spotify::Spotify};
+use super::{TrackMetadata, playlist::ListedMeta, spotify::Spotify, ytdlp::YtDlp};
 
 pub(super) type ResolvedTrack = (Track, TrackMetadata);
 
@@ -26,6 +24,10 @@ pub(super) struct TrackResolver {
 }
 
 impl TrackResolver {
+    /// How long before a track ends the next one starts loading: one yt-dlp run
+    /// plus the few seconds YouTube holds a stream back before it can be fetched.
+    const PRELOAD_LEAD: Duration = Duration::from_secs(15);
+
     pub(super) fn new(ctx: Context<'_>) -> Self {
         let author = ctx.author();
 
@@ -116,16 +118,16 @@ impl TrackResolver {
         Ok((Track::new_with_data(src, Arc::new(info.clone())), info))
     }
 
-    fn source(&self, query: String, search: bool) -> Result<YoutubeDl<'static>, Error> {
+    fn source(&self, query: String, search: bool) -> Result<YtDlp, Error> {
         let ytdlp = Binaries::ytdlp()?.program();
 
-        let src = if search {
-            YoutubeDl::new_search_ytdl_like(ytdlp, self.http.clone(), query)
-        } else {
-            YoutubeDl::new_ytdl_like(ytdlp, self.http.clone(), query)
-        };
-
-        Ok(src.user_args(Binaries::ytdlp_args()))
+        Ok(YtDlp::new(
+            ytdlp,
+            self.http.clone(),
+            query,
+            search,
+            Binaries::ytdlp_args(),
+        ))
     }
 
     fn track_metadata(
@@ -146,6 +148,34 @@ impl TrackResolver {
             request_by: self.request_by.clone(),
             request_by_avatar: self.request_by_avatar.clone(),
             provider_logo_url: self.assets.get_logo(provider),
+        }
+    }
+
+    /// Queues a track, preloading the next one `PRELOAD_LEAD` before this one ends.
+    /// `Call::enqueue` would run yt-dlp again just to read the duration we already
+    /// have, while holding the call lock.
+    pub(super) fn enqueue(call_lock: &mut Call, track: Track, info: &TrackMetadata) {
+        let preload = info.duration.map(|d| d.saturating_sub(Self::PRELOAD_LEAD));
+        call_lock.enqueue_with_preload(track, preload);
+    }
+
+    /// Resolves the rest of a playlist one song at a time, queueing each as soon
+    /// as it is ready. Takes `self`, so the task owns the resolver and can run
+    /// after the command has replied.
+    pub(super) async fn enqueue_rest(self, queries: Vec<String>, call: Arc<Mutex<Call>>) {
+        for query in queries {
+            let Ok((track, info)) = self.resolve(query).await else {
+                continue;
+            };
+
+            let mut call_lock = call.lock().await;
+
+            // The bot left, or /stop or /clear emptied the queue: drop the rest.
+            if call_lock.current_channel().is_none() || call_lock.queue().is_empty() {
+                break;
+            }
+
+            Self::enqueue(&mut call_lock, track, &info);
         }
     }
 }

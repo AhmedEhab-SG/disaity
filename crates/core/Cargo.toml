@@ -14,7 +14,7 @@ serenity = { workspace = true }
 poise = { workspace = true }
 songbird = { workspace = true }
 symphonia = { workspace = true }
-tokio = { workspace = true }
+tokio = { workspace = true, features = ["process"] }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 reqwest = { workspace = true }
