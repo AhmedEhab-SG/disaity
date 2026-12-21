@@ -3,9 +3,10 @@ use std::{ffi::OsStr, str::FromStr};
 use dotenv::var;
 use strum::{AsRefStr, Display, EnumString};
 
-#[derive(Debug, Clone, Display, PartialEq, EnumString, AsRefStr)]
+#[derive(Debug, Clone, Display, PartialEq, Default, EnumString, AsRefStr)]
 #[strum(serialize_all = "lowercase")]
 pub enum LogLevel {
+    #[default]
     Trace,
     Debug,
     Info,
@@ -67,8 +68,8 @@ impl Env {
     pub fn get_log_level() -> Option<LogLevel> {
         var("LOG_LEVEL").ok().map(|lvl| {
             LogLevel::from_str(lvl.as_str()).unwrap_or_else(|e| {
-                tracing::warn!("LOG_LEVEL: {e}; falling back to {}", LogLevel::Debug);
-                LogLevel::Debug
+                tracing::warn!("LOG_LEVEL: {e}; falling back to {}", LogLevel::default());
+                LogLevel::default()
             })
         })
     }
